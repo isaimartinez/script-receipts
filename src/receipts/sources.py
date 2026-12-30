@@ -12,7 +12,7 @@ from typing import Any
 import pypdfium2
 from pydantic import BaseModel, Field, HttpUrl
 
-from receipts import meaning, text
+from receipts import figures, meaning, text
 from receipts.config import data_dir
 from receipts.db import Conn
 
@@ -142,7 +142,7 @@ def propose(conn: Conn, proposal: Proposal, path: Path) -> Source:
     with conn.cursor() as cursor:
         cursor.executemany(
             f"""INSERT INTO fragments VALUES (%s, %s, %s, %s, %s, %s,
-                to_tsvector('{config}', %s) || to_tsvector('simple', %s), %s::vector)""",  # noqa: S608
+                to_tsvector('{config}', %s) || to_tsvector('simple', %s), %s::vector, %s)""",  # noqa: S608
             [
                 (
                     f"{proposal.id}:p{page}:{a}-{b}",
@@ -154,6 +154,7 @@ def propose(conn: Conn, proposal: Proposal, path: Path) -> Source:
                     text.fold(words),
                     text.fold(words),
                     meaning.as_sql(vector),
+                    figures.marks(words),
                 )
                 for (page, a, b, words), vector in zip(pieces, vectors, strict=True)
             ],

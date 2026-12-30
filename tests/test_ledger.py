@@ -75,14 +75,14 @@ def ask():
 
 
 def test_a_good_answer_is_paid_at_its_real_cost(conn, api) -> None:
-    api(reply(value=Split(facts=["a"], no_fact=None)))
+    api(reply(value=Split(facts=["a"], searches=[], no_fact=None)))
     answer = ask()
     assert answer.value.facts == ["a"] and answer.cost == used(conn) == Decimal("0.0014")
 
 
 @pytest.mark.parametrize("stop", ["refusal", "max_tokens", "schema_enforcement_failed"])
 def test_an_answer_that_did_not_end_is_paid_and_not_used(conn, api, stop) -> None:
-    api(reply(stop, Split(facts=["a"], no_fact=None)))
+    api(reply(stop, Split(facts=["a"], searches=[], no_fact=None)))
     with pytest.raises(llm.ModelError, match=stop):
         ask()
     assert used(conn) == Decimal("0.0014")

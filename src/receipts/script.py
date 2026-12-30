@@ -61,6 +61,9 @@ class Fact(_Strict):
     text: str = Field(min_length=1)
     state: State = State.NOT_CHECKED
     stamp: Stamp | None = None
+    searches: list[str] = Field(
+        default_factory=list, description="The fact in the other language. Only to search: it backs nothing"
+    )
     cited: list[str] = Field(default_factory=list, description="Fragments that the writer used")
     receipts: list[Receipt] = Field(default_factory=list)
     against: list[Receipt] = Field(default_factory=list, description="Words that say something else")

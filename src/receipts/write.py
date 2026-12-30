@@ -42,6 +42,7 @@ class Queries(_Shape):
 
 class DraftFact(_Shape):
     text: str = Field(description="The fact alone, in the language of the script")
+    other_language: str = Field(description="The same fact, in English if it is in Spanish, or in Spanish")
     fragments: list[int] = Field(description="The numbers of the fragments that say it")
 
 
@@ -103,12 +104,19 @@ def _shown(fragments: list[Found]) -> list[dict[str, object]]:
 
 def _from_draft(item: DraftSentence, fragments: list[Found], tries: int = 0) -> Sentence:
     """The writer already split it. Code looks at that split, and nothing is checked yet."""
-    parts = check.keep_everything(item.text, Split(facts=[f.text for f in item.facts], no_fact=item.no_fact))
+    parts = check.keep_everything(
+        item.text,
+        Split(
+            facts=[f.text for f in item.facts],
+            searches=[f.other_language for f in item.facts],
+            no_fact=item.no_fact,
+        ),
+    )
     cited = sorted({n for f in item.facts for n in f.fragments if 1 <= n <= len(fragments)})
     ids = [fragments[n - 1].id for n in cited]
     return Sentence(
         text=item.text,
-        facts=[Fact(text=f, cited=ids) for f in parts.facts],
+        facts=[Fact(text=f, cited=ids, searches=parts.to_search(n)) for n, f in enumerate(parts.facts)],
         no_fact=parts.no_fact,
         stamp=check.split_stamp(item.text, parts.facts, parts.no_fact),
         tries=tries,
@@ -249,13 +257,18 @@ def _check_missing(conn: Conn, script: Script, at: int) -> None:
     sentence = script.sentences[at]
     if sentence.stamp is None:
         parts = check.split(sentence.text, [s.text for s in script.sentences[:at]])
-        sentence.facts = [Fact(text=f) for f in parts.facts]
+        sentence.facts = [Fact(text=f, searches=parts.to_search(n)) for n, f in enumerate(parts.facts)]
         sentence.no_fact = parts.no_fact
         sentence.stamp = check.split_stamp(sentence.text, parts.facts, parts.no_fact)
     for number, fact in enumerate(sentence.facts):
         if fact.state is State.NOT_CHECKED:
             sentence.facts[number] = check.check_fact(
-                conn, fact.text, sentence=sentence.text, cited=fact.cited, source_ids=script.only
+                conn,
+                fact.text,
+                sentence=sentence.text,
+                cited=fact.cited,
+                searches=fact.searches,
+                source_ids=script.only,
             )
             store.save(script)
     sentence.note = ""
@@ -266,9 +279,7 @@ def _correct(conn: Conn, script: Script, at: int) -> Sentence:
     old = script.sentences[at]
     found: dict[str, Found] = {}
     for fact in old.facts:
-        for hit in search.search(conn, fact.text, check.FRAGMENTS, script.only):
-            found.setdefault(hit.id, hit)
-        for hit in search.by_ids(conn, fact.cited):
+        for hit in check.look(conn, fact.text, fact.cited, fact.searches, script.only):
             found.setdefault(hit.id, hit)
     fragments = list(found.values())
     message = json.dumps(

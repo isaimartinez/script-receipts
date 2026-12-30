@@ -91,3 +91,45 @@ def test_the_real_model_crosses_languages(conn, add) -> None:
     add("rain", "Rainfall was measured every month at the station.")
     found = search.search(conn, "Un campesino sembraba maíz cuando se abrió la tierra")
     assert found[0].source_id == "corn"
+
+
+def test_a_figure_is_found_in_the_other_language_and_common_words_do_not_hide_it(conn, add) -> None:
+    for n in range(12):
+        add(f"noise{n}", f"El volcán Paricutín, los años y el volcán: nota {'x' * n}.", language="es")
+    add("end", "The eruption was over after 9 years.")
+    found = search.search(conn, "El volcán Paricutín estuvo activo nueve años")
+    assert "end" in [f.source_id for f in found]
+
+
+def test_the_same_query_in_the_other_language_helps(conn, add) -> None:
+    add("en", "This slab looked like a seated rabbit, and so we named the vent.")
+    for n in range(9):
+        add(f"es{n}", f"La boca del volcán y una roca, nota {'y' * n}.", language="es")
+    fact = "A la boca le pusieron así por una roca que parecía un conejo sentado"
+    other = "They named the vent for a rock that looked like a seated rabbit"
+    assert search.search(conn, fact)[0].source_id != "en"
+    assert search.search(conn, fact, also=[other])[0].source_id == "en"
+
+
+def test_many_threads_start_only_one_database(tmp_path, monkeypatch) -> None:
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+    from types import SimpleNamespace
+
+    from receipts import db
+
+    started = []
+
+    def slow(path):
+        started.append(path)
+        time.sleep(0.05)
+        return SimpleNamespace(get_uri=lambda: "x")
+
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.setenv("RECEIPTS_DATA_DIR", str(tmp_path))
+    monkeypatch.setattr("pixeltable_pgserver.get_server", slow)
+    db._own_server.cache_clear()
+    with ThreadPoolExecutor(8) as pool:
+        assert set(pool.map(lambda _: db.url(), range(8))) == {"x"}
+    db._own_server.cache_clear()
+    assert len(started) == 1

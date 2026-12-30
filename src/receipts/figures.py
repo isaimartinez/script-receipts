@@ -121,6 +121,11 @@ def months(text: str) -> set[int]:
     return found
 
 
+def marks(text: str) -> list[str]:
+    """What the search compares: "nueve años de febrero" and "9 years of February" have the same ones."""
+    return sorted(figures(text)) + sorted(f"month-{m}" for m in months(text))
+
+
 def names(text: str) -> set[str]:
     """Words with a capital letter that do not start a sentence. Months are not names."""
     found = set()

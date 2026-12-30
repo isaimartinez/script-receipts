@@ -19,7 +19,7 @@ from receipts.db import Conn
 from receipts.script import Clash, Fact, Receipt, Script, Sentence, Stamp, State, Together
 from receipts.search import Found
 
-FRAGMENTS = 8
+FRAGMENTS = 10
 MODEL = ledger.OPUS
 
 
@@ -29,7 +29,14 @@ class _Shape(BaseModel):
 
 class Split(_Shape):
     facts: list[str] = Field(description="Empty if there is nothing that can be true or false")
+    searches: list[str] = Field(
+        description="Each fact again, in the same order: in English if it is in Spanish, or in Spanish if it is not"
+    )
     no_fact: str | None = Field(description="If there are no facts, why, in a few words")
+
+    def to_search(self, at: int) -> list[str]:
+        """If the lists do not match, each fact is searched with all of them."""
+        return self.searches[at : at + 1] if len(self.searches) == len(self.facts) else self.searches
 
 
 class Words(_Shape):
@@ -116,10 +123,10 @@ def keep_everything(sentence: str, result: Split) -> Split:
     facts = [f.strip() for f in result.facts if f.strip()]
     if not facts:
         if figures.has_data(sentence):
-            return Split(facts=[sentence], no_fact=None)
-        return Split(facts=[], no_fact=result.no_fact or "nothing that can be true or false")
+            return Split(facts=[sentence], searches=result.searches, no_fact=None)
+        return Split(facts=[], searches=[], no_fact=result.no_fact or "nothing that can be true or false")
     changed = figures.lost_in_split(sentence, facts) or figures.missing(" . ".join(facts), [sentence])
-    return Split(facts=[sentence] if changed else facts, no_fact=None)
+    return Split(facts=[sentence] if changed else facts, searches=result.searches, no_fact=None)
 
 
 def verify(fact: str, found: list[Found], *, model: str = ledger.OPUS) -> Verdict:
@@ -221,9 +228,11 @@ def source_versions(conn: Conn) -> dict[str, str]:
     return {r["id"]: version(r["sha256"], r["words"], r["seen"]) for r in rows}
 
 
-def _look(conn: Conn, fact: str, cited: list[str], source_ids: list[str] | None) -> list[Found]:
+def look(
+    conn: Conn, fact: str, cited: list[str], searches: list[str], source_ids: list[str] | None
+) -> list[Found]:
     """What the model will see. The fragments that the writer used are there, so the search cannot lose them."""
-    found = search.search(conn, fact, FRAGMENTS, source_ids)
+    found = search.search(conn, fact, FRAGMENTS, source_ids, searches)
     there = {f.id for f in found}
     return found + search.by_ids(conn, [i for i in cited if i not in there])
 
@@ -244,17 +253,18 @@ def check_fact(
     *,
     sentence: str | None = None,
     cited: list[str] | None = None,
+    searches: list[str] | None = None,
     model: str = MODEL,
     source_ids: list[str] | None = None,
 ) -> Fact:
     with trace.step("check fact", "CHAIN", **{SpanAttributes.INPUT_VALUE: fact}) as span:
-        found = _look(conn, fact, cited or [], source_ids)
+        found = look(conn, fact, cited or [], searches or [], source_ids)
         stamp = _stamp(conn, sentence or fact, fact, found, model)
         if found:
             result = judge(conn, fact, found, verify(fact, found, model=model))
         else:
             result = Fact(text=fact, state=State.UNSUPPORTED, why="No approved source talks about it.")
-        result.stamp, result.cited = stamp, cited or []
+        result.stamp, result.cited, result.searches = stamp, cited or [], searches or []
         trace.put(span, {SpanAttributes.OUTPUT_VALUE: result.model_dump_json()})
         return result
 
@@ -274,7 +284,10 @@ def check_sentence(
     with trace.step("check sentence", "CHAIN", **{SpanAttributes.INPUT_VALUE: sentence}) as span:
         parts = split(sentence, before)
         facts = [
-            check_fact(conn, f, sentence=sentence, model=model, source_ids=source_ids) for f in parts.facts
+            check_fact(
+                conn, f, sentence=sentence, searches=parts.to_search(n), model=model, source_ids=source_ids
+            )
+            for n, f in enumerate(parts.facts)
         ]
         stamp = split_stamp(sentence, parts.facts, parts.no_fact)
         result = Sentence(text=sentence, facts=facts, no_fact=parts.no_fact, stamp=stamp)
@@ -331,7 +344,7 @@ def forget_what_changed(conn: Conn, script: Script) -> Script:
             if fact.stamp is None:
                 _forget(fact, fact.why)
                 continue
-            found = _look(conn, fact.text, fact.cited, script.only)
+            found = look(conn, fact.text, fact.cited, fact.searches, script.only)
             new = _stamp(conn, sentence.text, fact.text, found, MODEL)
             new.sources |= {i: versions.get(i, "not approved") for i in fact.stamp.sources}
             if changed := _what_changed(fact.stamp, new):

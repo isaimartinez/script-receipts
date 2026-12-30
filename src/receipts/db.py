@@ -5,14 +5,17 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from functools import cache
 from importlib.resources import files
+from threading import Lock
 from typing import Any
 
 import psycopg
 from psycopg.rows import DictRow, dict_row
 
 from receipts.config import data_dir
+from receipts.figures import marks
 
 type Conn = psycopg.Connection[DictRow]
+_starting = Lock()
 
 
 @cache
@@ -31,7 +34,8 @@ def url() -> str:
         return given
     path = data_dir() / "db"
     path.mkdir(parents=True, exist_ok=True)
-    return str(_own_server(str(path)).get_uri())
+    with _starting:  # two threads at once would start it twice
+        return str(_own_server(str(path)).get_uri())
 
 
 @contextmanager
@@ -45,3 +49,8 @@ def migrate() -> None:
     with connect() as conn:
         conn.execute("SELECT pg_advisory_xact_lock(7261)")
         conn.execute(files("receipts").joinpath("schema.sql").read_bytes())
+        rows = conn.execute("SELECT id, text FROM fragments WHERE marks IS NULL").fetchall()
+        with conn.cursor() as cursor:
+            cursor.executemany(
+                "UPDATE fragments SET marks = %s WHERE id = %s", [(marks(r["text"]), r["id"]) for r in rows]
+            )

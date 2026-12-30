@@ -23,7 +23,9 @@ FINE = WholeScript(clashes=[])
 
 
 def sentence(text: str) -> DraftSentence:
-    return DraftSentence(text=text, facts=[DraftFact(text=text, fragments=[1])], no_fact=None)
+    return DraftSentence(
+        text=text, facts=[DraftFact(text=text, other_language="", fragments=[1])], no_fact=None
+    )
 
 
 def draft(*texts: str) -> list:
@@ -159,7 +161,7 @@ def test_after_two_corrections_it_is_marked_and_the_run_goes_on(conn, hill, mode
 
 def test_a_script_of_somebody_else_is_never_rewritten(conn, hill, model) -> None:
     text = "Sepultó cinco pueblos."
-    said = model(Split(facts=[text], no_fact=None), NO, FINE)
+    said = model(Split(facts=[text], searches=[], no_fact=None), NO, FINE)
     script = write.check_script(conn, "x", [text])
     assert script.sentences[0].text == text and "correct" not in [p for p, *_ in said]
     assert script.run.end is End.COMPLETE and "Not backed: 1" in script.run.why and not script.ready

@@ -94,13 +94,15 @@ def test_a_figure_badly_read_waits_until_a_person_sees_it(conn, add) -> None:
 def test_a_split_cannot_lose_or_change_a_figure() -> None:
     sentence = "Duró nueve años y llegó a 424 metros."
     good = ["Duró nueve años", "Llegó a 424 metros"]
-    assert check.keep_everything(sentence, Split(facts=good, no_fact=None)).facts == good
+    assert check.keep_everything(sentence, Split(facts=good, searches=[], no_fact=None)).facts == good
     for bad in (["Duró nueve años"], ["Duró nueve años", "Llegó a 442 metros"], [*good, "Nació en 1943"]):
-        assert check.keep_everything(sentence, Split(facts=bad, no_fact=None)).facts == [sentence]
+        assert check.keep_everything(sentence, Split(facts=bad, searches=[], no_fact=None)).facts == [
+            sentence
+        ]
 
 
 def test_no_fact_with_a_figure_or_a_name_is_a_fact() -> None:
-    none = Split(facts=[], no_fact="a question")
+    none = Split(facts=[], searches=[], no_fact="a question")
     assert check.keep_everything("¿Quieres verlo?", none).facts == []
     for sentence in ("¿Sabías que mide 424 metros?", "¿Conoces Michoacán?", "¿Y en marzo?"):
         assert check.keep_everything(sentence, none).facts == [sentence]
@@ -108,10 +110,10 @@ def test_no_fact_with_a_figure_or_a_name_is_a_fact() -> None:
 
 def make(conn, model, second: Verdict) -> Script:
     model(
-        Split(facts=["En un año llegó a 336 metros", "Sepultó dos pueblos"], no_fact=None),
+        Split(facts=["En un año llegó a 336 metros", "Sepultó dos pueblos"], searches=[], no_fact=None),
         says(supports=[words("After one year it was 336 meters high")]),
         second,
-        Split(facts=[], no_fact="a question"),
+        Split(facts=[], searches=[], no_fact="a question"),
         WholeScript(clashes=[]),
     )
     script = write.check_script(
@@ -204,7 +206,11 @@ def test_write_uses_only_what_it_was_given(conn, found, model) -> None:
             sentences=[
                 write.DraftSentence(
                     text="Nació el 20 de febrero de 1943.",
-                    facts=[write.DraftFact(text="Nació el 20 de febrero de 1943", fragments=[1, 77])],
+                    facts=[
+                        write.DraftFact(
+                            text="Nació el 20 de febrero de 1943", other_language="", fragments=[1, 77]
+                        )
+                    ],
                     no_fact=None,
                 )
             ],

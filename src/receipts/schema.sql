@@ -39,6 +39,8 @@ CREATE TABLE IF NOT EXISTS fragments (
   meaning   vector(384) NOT NULL,
   FOREIGN KEY (source_id, page) REFERENCES pages ON DELETE CASCADE
 );
+-- Its figures and months, so "nueve" finds "9". See figures.py.
+ALTER TABLE fragments ADD COLUMN IF NOT EXISTS marks text[];
 CREATE INDEX IF NOT EXISTS fragments_words ON fragments USING gin (words);
 
 -- What a person saw in the image of the page, for a figure that looks badly read.
