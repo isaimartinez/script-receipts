@@ -1,6 +1,6 @@
 # Design
 
-A person approves sources. The tool finds fragments in them, writes a script, and checks each sentence against the exact words that back it. A sentence without backing is marked, never hidden.
+A person approves sources. The tool finds fragments in them, writes a script, and checks each fact against the exact words that back it. A fact without backing is marked, never hidden.
 
 ## The case: a 24-second script about Parícutin
 
@@ -33,44 +33,48 @@ person approves a source -> text by page -> fragments -> search -> draft -> chec
 | Part | What it does |
 | --- | --- |
 | **Source** | Link, date read, license, who approved it, and a hash of the file. If the file changes, the approval ends |
+| **Text** | Two copies of each page: as it was read, and corrected. Correcting joins words cut at the end of a line, and fixes accents and scanning errors in letters. **It never touches a digit.** A figure that looks badly read is marked, and a person looks at the page |
 | **Fragment** | A piece of one page, with its position. Its id never changes, so a receipt does not break |
 | **Search** | By words and by meaning, joined in one list. Words find names and figures. Meaning crosses languages |
-| **Draft** | The model sees only the fragments found, marked as data. It returns sentences, each with fragment ids and quotes |
-| **Check** | Code first, then a separate call to the model that sees the sentence and the fragments, and not the draft's reasons |
-| **Ledger** | One row for each step: time, tokens, cost, model and result |
+| **Draft** | The model sees only the fragments found, marked as data. It returns sentences split into facts, each fact with its fragment ids and quotes |
+| **Check** | Code first, then a separate call to the model that sees the fact and the fragments, and not the draft's reasons |
+| **Ledger** | Only money. It reserves the worst case before each call and stops at 90 USD |
+| **Traces** | Optional, and off by default: OpenTelemetry with the names of OpenInference, to see each step in Phoenix on the same Mac. For each fact: the search, the fragments with their score, the answer, the time and the cost. It refuses any address that is not local, and never holds a key |
 
-Each sentence ends in one state:
+Each fact ends in one state, and **a sentence is worth what its worst fact is worth:**
 
 | State | Meaning | Can be exported as ready |
 | --- | --- | --- |
-| `supported` | The quote is in the source, and it says what the sentence says | Yes |
+| `supported` | The quote is in the source, and it says what the fact says | Yes |
 | `no_fact` | A question or a transition. Refused if it has a figure, a date or a name | Yes |
+| `needs_context` | True, and misleading as it is written, such as the 424 m | After a person sees it |
+| `conflict` | One source backs it and another denies it | After a person chooses |
 | `unsupported` | No approved source says it | No |
 | `contradicted` | A source says something else | No |
-| `conflict` | One source backs it and another denies it. A person chooses, and the choice is saved | After the choice |
+
+A figure that was badly read also waits for a person, whatever its state is.
 
 **Instructions inside a source do nothing.** The steps that read sources have no tools, their answer has a fixed shape, and code checks every id and quote. Approving a source is not available to any model.
 
 ## The test of phase 3
 
-- **40 different facts, 20 true and 20 with one thing changed:** 7 dates, 7 figures and 6 names. The set is frozen before the first run, and ten other sentences are used for tuning.
-- **Two systems, with the same model:** this one, and the full sources in the prompt. Also time, cost, and whether search found the right fragment, to know which part failed.
-- **Two errors, never one average:** false sentences that pass, and true ones that are rejected.
+- **The sources are two,** both of USGS and about this volcano: [Bulletin 965-D](https://pubs.usgs.gov/publication/b965D), by Foshag and González, and [965-A](https://pubs.usgs.gov/publication/b965A), by Segerstrom. With two, conflicts between sources can be tested. Their rights are in [the decisions](decisions.md#rights).
+- **The main result: 40 different facts,** 20 true and 20 with one thing changed: 7 dates, 7 figures and 6 names.
+- **A separate result: 10 hard ones.** 5 that no source says, and 5 with a real quote that does not back the sentence. They are never added to the 40.
+- **The owner reviews 10 of the 50,** chosen by a seed. Then the set is frozen, before the first run. Ten others are for tuning.
+- **Two systems, with the same model:** this one, and both sources whole in the prompt. They are 285,173 tokens, counted, with 142,853 of the 965-D.
+- **Two errors, never one average:** false sentences that pass, and true ones that are rejected. How many true ones are lost because of the scan is counted apart.
+- **Each error gets its cause,** from the traces: the fragment was not found, it was found and not used, or it was misread.
 - **20 is a small number.** Even with 0 of 20 false ones passing, the real rate could be up to 14% (95% confidence, one side). The report will say so.
-- **The simple way may win.** The two PDFs have about 16,000 words together, which fit in one prompt. If it wins, that is the result.
 
-## Five decisions
+## Five decisions, approved on 2026-12-30
 
-| | Recommended | Instead of | Why |
+| | Decision | Instead of | Why |
 | --- | --- | --- | --- |
-| **1. What is public** | Code, links, pages and results. The text of the sources stays out of Git. The test uses [USGS Bulletin 965-D](https://pubs.usgs.gov/publication/b965D), about this same volcano | Testing on the five sources of the case | Anyone can repeat the test. USGS [says](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits) that what it writes is public domain, except material of others. The approved script stays private until its owner says otherwise |
-| **2. What counts as backed** | Three locks: the quote is there word for word, its figures and dates match, and the model says that it backs the sentence. If one fails, it is marked | Trusting the citation of the model | A real quote can back a false sentence. It will reject some true ones, and phase 3 measures how many |
+| **1. What is public** | Code, links, pages and results. The text of the sources stays out of Git, and so do their photos. The test uses the two bulletins of USGS | Testing on the five sources of the case | Anyone can repeat the test. The approved script stays private until its owner says otherwise |
+| **2. What counts as backed** | Three locks: the quote is there word for word, its figures and dates match, and the model says that it backs the fact. If one fails, it is marked | Trusting the citation of the model | A real quote can back a false sentence. It will reject some true ones, and phase 3 measures how many |
 | **3. Search** | PostgreSQL with pgvector, on the Mac and on AWS, and an open embedding model that runs locally. First candidate: `multilingual-e5-small`, MIT, 471 MB | A paid embedding service. Anthropic has no model of its own | No second key, no cost per search, and the same database in both places |
-| **4. Model and money** | Claude Opus 5.6 writes and checks. Phase 3 also tries Haiku 5.5 as the checker, at 1/40 of the price per token. Up to 15 USD for phase 2, 50 for phase 3, 15 for phases 4 and 5, and 20 in reserve | One model chosen without measuring | Before each call its worst case is reserved, and if it does not fit, there is no call. The key also gets a limit in the Console. Opus 5.6 needs 30 days of data retention |
+| **4. Model and money** | Claude Opus 5.6 writes and checks. Phase 3 also tries Haiku 5.5 as the checker, at 1/40 of the price per token. Up to 15 USD for phase 2, 35 for phase 3, 10 for phases 4 and 5, and 30 in reserve: 90, the limit of the key | One model chosen without measuring | Before each call its worst case is reserved, and if it does not fit, there is no call. Opus 5.6 needs 30 days of data retention |
 | **5. How it connects** | This is the MCP server. Claude asks for the script and takes it to the video pipeline. It exports `script.json`, with everything, and a storyboard with only the fields that the pipeline accepts | Changing the pipeline, or calling it from here | Each one works alone. The pipeline refuses unknown fields, so pages and quotes travel in `script.json` |
 
-**AWS is decided in phase 5.** An earlier project of the owner runs on Fargate, RDS and CloudFront, deploys from GitHub with no stored AWS key, and estimates 45 to 55 USD a month. That shape can be reused. The public demo would show saved scripts, and anything that spends would ask for a token.
-
-## Read, and not measured
-
-Versions on 2026-12-30: FastAPI 0.170.4, `mcp` 2.4.1, `anthropic` 2.25.0, pgvector 0.8.6 on RDS PostgreSQL 17.12. Prices per million tokens, input and output: Opus 5.6, 4 and 20 USD. Haiku 5.5, 0.10 and 0.50 USD, for prompts up to 100,000 tokens. The rule of USGS was read in a search result, because its page did not load: it has to be opened before phase 3, and so does the scan, to see if its text can be read. The split of the 100 USD is a limit for each phase, not an estimate.
+**Nothing stays on in AWS all month without the owner's yes.** Phase 5 compares a static demo with sharing what an earlier project already has running. The costs and what was only read are in [the decisions](decisions.md).
