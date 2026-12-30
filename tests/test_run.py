@@ -254,3 +254,13 @@ def test_search_by_ids_only_gives_approved(conn, hill) -> None:
     assert [f.id for f in search.by_ids(conn, [hit.id, "other"])] == [hit.id]
     sources.end_approval(conn, "hill")
     assert search.by_ids(conn, [hit.id]) == []
+
+
+def test_checking_at_once_gives_the_same_and_stops_the_same(conn, hill, model) -> None:
+    conn.commit()
+    model(*draft(A, A, A), yes(HIGH), yes(HIGH), yes(HIGH), FINE)
+    script = write.write(conn, "volcano", workers=3)
+    assert script.ready and script.run.end is End.COMPLETE
+    model(*draft(A, A, A), *[ledger.SpendLimit("it does not fit")] * 3)
+    script = write.write(conn, "volcano", workers=3)
+    assert script.run.end is End.NO_BUDGET and not script.ready

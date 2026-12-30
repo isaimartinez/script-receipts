@@ -20,7 +20,7 @@
       ]
     },
     "causes": {
-      "misread": 1
+      "refused_by_code": 1
     },
     "usd": 0.2809,
     "seconds_each": 13.6,
@@ -48,7 +48,7 @@
       ]
     },
     "causes": {
-      "misread": 1
+      "refused_by_code": 1
     },
     "usd": 0.0549,
     "seconds_each": 14.9,

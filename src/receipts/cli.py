@@ -84,7 +84,9 @@ def _done(script: Script) -> None:
 def _write(args: argparse.Namespace) -> None:
     with db.connect() as conn:
         try:
-            script = write.write(conn, args.topic, language=args.language, seconds=args.seconds)
+            script = write.write(
+                conn, args.topic, language=args.language, seconds=args.seconds, workers=write.AT_ONCE
+            )
         except write.NotStarted as error:
             print(f"{error.ended.end.value}: {error.ended.why}. Nothing was written.", file=sys.stderr)
             raise SystemExit(EXIT[error.ended.end]) from None
@@ -94,13 +96,15 @@ def _write(args: argparse.Namespace) -> None:
 def _check(args: argparse.Namespace) -> None:
     sentences = write.cut_sentences(Path(args.file).read_text(encoding="utf-8"))
     with db.connect() as conn:
-        script = write.check_script(conn, args.title, sentences, language=args.language)
+        script = write.check_script(
+            conn, args.title, sentences, language=args.language, workers=write.AT_ONCE
+        )
     _done(script)
 
 
 def _continue(args: argparse.Namespace) -> None:
     with db.connect() as conn:
-        script = write.go_on(conn, store.load(conn, args.id))
+        script = write.go_on(conn, store.load(conn, args.id), write.AT_ONCE)
     _done(script)
 
 
@@ -187,6 +191,14 @@ def _serve(args: argparse.Namespace) -> None:
     import uvicorn
 
     uvicorn.run("receipts.api:app", host="127.0.0.1", port=args.port)
+
+
+def _mcp(_: argparse.Namespace) -> None:
+    try:
+        from receipts import mcp_server
+    except ImportError:
+        raise SystemExit('the MCP server needs the extra "mcp"') from None
+    mcp_server.main()
 
 
 def parser() -> argparse.ArgumentParser:
@@ -278,13 +290,16 @@ def parser() -> argparse.ArgumentParser:
     p = commands.add_parser("serve", help="start the API on this machine")
     p.add_argument("--port", type=int, default=8000)
     p.set_defaults(run=_serve)
+
+    p = commands.add_parser("mcp", help="start the MCP server, for an assistant")
+    p.set_defaults(run=_mcp)
     return root
 
 
 def main() -> None:
     config.load_env()
     args = parser().parse_args()
-    if args.run is not _serve:
+    if args.run not in (_serve, _mcp):
         trace.start()
         db.migrate()
     try:

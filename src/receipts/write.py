@@ -7,6 +7,7 @@ continuing does not pay for it again.
 
 import json
 import re
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 
 import psycopg
@@ -14,7 +15,7 @@ from openinference.semconv.trace import SpanAttributes
 from psycopg.pq import TransactionStatus
 from pydantic import Field
 
-from receipts import check, llm, search, sources, store, trace
+from receipts import check, db, llm, search, sources, store, trace
 from receipts.check import DATA, Split, _Shape
 from receipts.db import Conn
 from receipts.ledger import SpendLimit
@@ -22,6 +23,7 @@ from receipts.script import End, Fact, RunEnd, Script, Sentence, SourceNote, Sta
 from receipts.search import Found
 from receipts.text import fold
 
+AT_ONCE = 5
 LANGUAGES = {"en": "English", "es": "Mexican Spanish"}
 DRAFT_FRAGMENTS = 24
 MAX_TRIES = 2
@@ -140,7 +142,13 @@ STOPS = (SpendLimit, llm.ModelError, psycopg.OperationalError)
 
 
 def write(
-    conn: Conn, topic: str, *, language: str = "es", seconds: int = 30, source_ids: list[str] | None = None
+    conn: Conn,
+    topic: str,
+    *,
+    language: str = "es",
+    seconds: int = 30,
+    source_ids: list[str] | None = None,
+    workers: int = 1,
 ) -> Script:
     if language not in LANGUAGES:
         raise ValueError(f"the language has to be one of: {', '.join(LANGUAGES)}")
@@ -159,7 +167,7 @@ def write(
                 correct=True,
             )
         )
-        return go_on(conn, script)
+        return go_on(conn, script, workers)
 
 
 def _draft(
@@ -191,7 +199,13 @@ def _draft(
 
 
 def check_script(
-    conn: Conn, title: str, sentences: list[str], *, language: str = "es", source_ids: list[str] | None = None
+    conn: Conn,
+    title: str,
+    sentences: list[str],
+    *,
+    language: str = "es",
+    source_ids: list[str] | None = None,
+    workers: int = 1,
 ) -> Script:
     """Checks a script that somebody else wrote. It does not change a word."""
     script = Script(
@@ -201,14 +215,16 @@ def check_script(
         sentences=[Sentence(text=s) for s in sentences],
         only=source_ids,
     )
-    return go_on(conn, store.keep_new(script))
+    return go_on(conn, store.keep_new(script), workers)
 
 
-def go_on(conn: Conn, script: Script) -> Script:
+def go_on(conn: Conn, script: Script, workers: int = 1) -> Script:
     """Does only what is missing. Sentences that are approved are not checked or written again."""
     script.run = None
     store.save(script)
     try:
+        if workers > 1:
+            _check_at_once(script, workers)
         for at in range(len(script.sentences)):
             _finish_sentence(conn, script, at)
         if script.together is None:
@@ -225,6 +241,27 @@ def go_on(conn: Conn, script: Script) -> Script:
         script.sources = notes(conn, script)
     store.save(script)
     return script
+
+
+def _check_at_once(script: Script, workers: int) -> None:
+    """The first check of each sentence does not depend on the others. Correcting does, so it goes after."""
+    stopped: list[Exception] = []
+
+    def one(at: int) -> None:
+        if stopped:
+            return
+        try:
+            with db.connect() as conn:
+                _check_missing(conn, script, at)
+        except llm.NoAnswer:
+            pass  # the loop that comes after tries again, and says it
+        except STOPS as error:
+            stopped.append(error)
+
+    with ThreadPoolExecutor(workers) as pool:
+        list(pool.map(one, range(len(script.sentences))))
+    if stopped:
+        raise stopped[0]
 
 
 def _finish_sentence(conn: Conn, script: Script, at: int) -> None:

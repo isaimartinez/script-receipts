@@ -3,12 +3,15 @@
 import re
 from datetime import UTC, datetime
 from pathlib import Path
+from threading import Lock
 from typing import Any
 
 from receipts import config, figures, text
 from receipts.check import forget_what_changed, seen_figures
 from receipts.db import Conn
 from receipts.script import Fact, Receipt, Review, Script
+
+_saving = Lock()
 
 
 class ScriptError(ValueError):
@@ -47,7 +50,12 @@ def keep_new(script: Script) -> Script:
 
 
 def save(script: Script) -> None:
-    script.save(_path(script.id))
+    """Whole or not at all: a program closed in the middle does not leave half a file."""
+    path = _path(script.id)
+    with _saving:
+        half = path.with_suffix(".part")
+        script.save(half)
+        half.replace(path)
 
 
 def accept(conn: Conn, script_id: str, sentence: int, fact: int, note: str, person: str) -> Fact:

@@ -5,14 +5,15 @@ import tempfile
 from collections.abc import AsyncIterator, Iterator
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Any, Literal
 
 from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Query, Request, UploadFile
 from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field, ValidationError
 
-from receipts import config, db, sources, trace
+from receipts import config, db, sources, store, trace, write
 from receipts import search as finder
+from receipts.script import Script
 from receipts.sources import Page, Proposal, Source, SourceError
 
 MAX_FILE = 100 * 1024 * 1024
@@ -32,6 +33,11 @@ app = FastAPI(title="Script Receipts", version="0.1.0", lifespan=_life)
 @app.exception_handler(SourceError)
 def _source_error(_: Request, error: SourceError) -> JSONResponse:
     return JSONResponse({"detail": str(error)}, status_code=422)
+
+
+@app.exception_handler(store.ScriptError)
+def _script_error(_: Request, error: store.ScriptError) -> JSONResponse:
+    return JSONResponse({"detail": str(error)}, status_code=409)
 
 
 def _conn() -> Iterator[db.Conn]:
@@ -118,6 +124,52 @@ class Seen(BaseModel):
 @app.post("/sources/{source_id}/pages/{number}/figures", status_code=204)
 def see_figure(conn: Connection, owner: Owner, source_id: str, number: int, seen: Seen) -> None:
     sources.see_figure(conn, source_id, number, seen.read_as, seen.really, owner)
+
+
+class Topic(BaseModel):
+    topic: str = Field(min_length=3, max_length=1000)
+    language: Literal["en", "es"] = "es"
+    seconds: int = Field(default=30, ge=10, le=180)
+
+
+class Written(BaseModel):
+    title: str = Field(min_length=1, max_length=200)
+    sentences: list[str] = Field(min_length=1, max_length=60)
+    language: Literal["en", "es"] = "es"
+
+
+# What costs money asks for the token of the owner.
+@app.post("/scripts", status_code=201)
+def write_script(conn: Connection, owner: Owner, asked: Topic) -> Script:
+    try:
+        return write.write(
+            conn, asked.topic, language=asked.language, seconds=asked.seconds, workers=write.AT_ONCE
+        )
+    except write.NotStarted as stopped:
+        detail = {"end": stopped.ended.end.value, "why": stopped.ended.why}
+        raise HTTPException(503, detail) from None
+
+
+@app.post("/scripts/check", status_code=201)
+def check_script(conn: Connection, owner: Owner, asked: Written) -> Script:
+    return write.check_script(
+        conn, asked.title, asked.sentences, language=asked.language, workers=write.AT_ONCE
+    )
+
+
+@app.post("/scripts/{script_id}/continue")
+def continue_script(conn: Connection, owner: Owner, script_id: str) -> Script:
+    return write.go_on(conn, store.load(conn, script_id), write.AT_ONCE)
+
+
+@app.get("/scripts/{script_id}")
+def read_script(conn: Connection, script_id: str) -> Script:
+    return store.load(conn, script_id)
+
+
+@app.get("/scripts/{script_id}/export")
+def export_script(conn: Connection, script_id: str) -> dict[str, Any]:
+    return store.storyboard(conn, store.load(conn, script_id))
 
 
 @app.get("/search")

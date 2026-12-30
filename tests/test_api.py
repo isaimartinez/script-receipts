@@ -54,3 +54,13 @@ def test_a_bad_sheet_says_what_is_missing(client) -> None:
 
 def test_health(client) -> None:
     assert client.get("/health").json() == {"status": "ok"}
+
+
+def test_what_costs_money_asks_for_the_token(client) -> None:
+    for path, body in (
+        ("/scripts", {"topic": "the hill"}),
+        ("/scripts/check", {"title": "x", "sentences": ["x"]}),
+        ("/scripts/x/continue", None),
+    ):
+        assert client.post(path, json=body).status_code == 401
+    assert client.get("/scripts/nothing").status_code == 409
