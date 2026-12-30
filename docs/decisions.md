@@ -41,4 +41,25 @@ Read on 2026-12-30. This is a reading of the rules and not legal advice.
 
 ## Versions, on 2026-12-30
 
-FastAPI 0.170.4, `anthropic` 2.25.0, `mcp` 2.4.1, pgvector 0.8.6 on RDS PostgreSQL 17.12, Phoenix 23.5.0.
+FastAPI 0.170.4, `anthropic` 2.25.0, `mcp` 2.4.1, pgvector 0.8.6 on RDS PostgreSQL 17.12, Phoenix 23.5.0. The exact ones of every library are in `uv.lock`.
+
+## Taken while building, without the owner
+
+The owner can change any of them.
+
+| Decision | Why |
+| --- | --- |
+| **No other model answers if Opus refuses** | The API can pass a refusal to another model. The test compares models, so a mixed answer would spoil it. The sentence stays not checked |
+| **The ledger is one for each data folder** | The test has its own folder, so that its approvals do not mix with the real ones. The limit of the ledger is then for each folder, and **the limit of the key in the Console is the one for everything** |
+| **An embedded PostgreSQL by default** | It needs no Docker and no server. With `DATABASE_URL` it uses another one |
+| **The version of the rule is a hash of the code that checks** | Nobody has to remember to raise a number. The price: a change that only makes the search faster also sends every verdict back |
+| **The client of the model does not trace by itself** | Its own traces would count each call twice, and save the ids of the account |
+| **A doubtful figure stops a sentence even if the fact does not use it** | It is strict. In one real script it stopped a true sentence, because its quote had an area read as "18~" |
+| **The MCP server has no tool to approve a source or to accept a fact** | Those are of a person, from the command line or the API with a token |
+
+## What the building showed
+
+- **The search was too weak for short facts.** "Nine years" was in four sources and was not found. Now rare words weigh more, figures and dates have their own list, and each fact is also searched in the other language. The facts of the case are all in the first 8 results.
+- **Then it was slow:** 1.88 seconds for each search. It counted each word again for each match. Now it takes 0.03, with the same results in 5 searches of 40 results.
+- **A fact alone can lose its context.** "Corn germinated well" was marked as misleading, and its sentence went on "but soon died". Now who checks also sees the sentence. It is not a source and it backs nothing.
+- **The model does not always say the same.** That sentence passed once and was marked another time, with the same text. One run of a sentence is not a proof.

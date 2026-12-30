@@ -1,21 +1,40 @@
 # Status
 
-**Now, on 2026-12-30:** phase 0 is written and waits for the owner's five decisions. Nothing else has started.
+**Now, on 2026-12-30:** phases 1, 2 and 4 are built. Phase 3 is ready and locked: it waits for the owner's review of 10 sentences. Of phase 5 there is the CI file, which never ran on GitHub, and the comparison. Nothing is deployed, and there is no remote.
 
-| Phase | Delivers | State |
-| --- | --- | --- |
-| 0 | [The design](design.md), in two pages, and five decisions | Waits for approval |
-| 1 | FastAPI, approved sources with link, date, license and page, and search by words and by meaning | Not started |
-| 2 | A script where each sentence with a fact points to its fragment, and what has no source is marked | Not started |
-| 3 | The test of 40 sentences, against the full sources in the prompt | Not started |
-| 4 | MCP: ask for a script from Claude and hand it to the video pipeline | Not started |
-| 5 | AWS with CI, a record of steps, time and cost, and the spending limit | Not started |
+| Phase | State |
+| --- | --- |
+| 0. [The design](design.md) | Approved, with nine changes and three more points, all in it |
+| 1. Sources and search | Done. The 7 sources of the owner's library wait for approval |
+| 2. A script with backing for each fact | Done |
+| 3. The test | The runner and [the 60 sentences](../eval/README.md) are ready. Only the 10 for tuning have run |
+| 4. MCP and [the format](script-format.md) | Done. Tried with a real client, and not yet from a chat with Claude |
+| 5. AWS, CI and records | CI written and not run on GitHub. [The options of AWS](aws-options.md) wait for a choice. Records, time, cost and limit: done |
+
+## What was measured
+
+**Tuning, 10 sentences, 5 true and 5 false.** It is too small to choose a winner: 0 errors of 5 can still be a real rate of up to 45%.
+
+| System | False that passed | True that were rejected | USD, for the 10 | Seconds each |
+| --- | --- | --- | --- | --- |
+| This one, Opus checks | 0 | 1 | 0.29 | 4.2 |
+| This one, Haiku checks | 0 | 1 | 0.06 | 5.7 |
+| Both sources in the prompt, Opus | 0 | 0 | 2.02 | 3.6 |
+| Both sources in the prompt, Haiku | 0 | 0 | 0.32 | 2.2 |
+
+- **So far the whole prompt makes no error, and this one makes one.** What this one gives is the price with Opus, about 7 times less, and a quote that code has checked.
+- The rejected one is `t04`. It says "four" of something that the source lists by name, with no number. The lock of the figures refused it, as it was designed to.
+- The rows of the whole prompt are from before the last changes, which do not touch them.
+
+**Other checks:** 180 tests. 37 things were broken on purpose, one at a time, and each one was seen by its test. Phoenix 23.5.0 was tried for real: it listened only on this machine, had no connection to others while it was looked at, and the key was not in its files.
 
 ## Spent on the API
 
-0 USD of 100.
+7.22 USD of 100, all in the test folder.
 
-## Open, and not blocking phase 1
+## What only the owner can do
 
-- The license of this code. Without one, others can read it and cannot reuse it.
-- The monthly cost of AWS, which is outside the 100 USD of the API. It is decided before phase 5.
+1. Approve the sources: `uv run receipts sources`, and `uv run receipts approve <id>` for each one.
+2. Review 10 sentences: `uv run receipts eval review`. By chance none of the 10 is a hard one. The set is then frozen.
+3. Raise the limit for phase 3: `RECEIPTS_SPEND_LIMIT_USD=90`, and the one of the key.
+4. Create the remote and push, choose an option for AWS, and choose a license for this code. Without a license, others can read it and cannot reuse it.

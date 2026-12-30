@@ -1,6 +1,6 @@
 # Design
 
-A person approves sources. The tool finds fragments in them, writes a script, and checks each fact against the exact words that back it. A fact without backing is marked, never hidden.
+A person approves sources. The tool finds fragments in them, writes a script, and checks each fact against the exact words that back it. A fact without backing is corrected or marked, never hidden.
 
 ## The case: a 24-second script about Parícutin
 
@@ -27,7 +27,7 @@ Pages are of the PDF. All eight hold. What the reading showed is what the design
 ## How it works
 
 ```text
-person approves a source -> text by page -> fragments -> search -> draft -> check -> script + receipts
+person approves a source -> text by page -> fragments -> search -> draft -> check each fact -> check the whole -> script + receipts
 ```
 
 | Part | What it does |
@@ -35,10 +35,10 @@ person approves a source -> text by page -> fragments -> search -> draft -> chec
 | **Source** | Link, date read, license, who approved it, and a hash of the file. If the file changes, the approval ends |
 | **Text** | Two copies of each page: as it was read, and corrected. Correcting joins words cut at the end of a line, and fixes accents and scanning errors in letters. **It never touches a digit.** A figure that looks badly read is marked, and a person looks at the page |
 | **Fragment** | A piece of one page, with its position. Its id never changes, so a receipt does not break |
-| **Search** | By words and by meaning, joined in one list. Words find names and figures. Meaning crosses languages |
+| **Search** | Three lists joined in one: words, where a rare one is worth more, figures and dates, where "nueve" is 9, and meaning. Each fact is searched in both languages |
 | **Draft** | The model sees only the fragments found, marked as data. It returns sentences split into facts, each fact with its fragment ids and quotes |
-| **Check** | Code first, then a separate call to the model that sees the fact and the fragments, and not the draft's reasons |
-| **Ledger** | Only money. It reserves the worst case before each call and stops at 90 USD |
+| **Check** | A separate call to the model, which sees the fact, its sentence and the fragments, and not the draft's reasons. Then code looks for each quote and figure. If they do not agree, the worst wins |
+| **Ledger** | Only money. It reserves the worst case before each call and stops at 90 USD. A call that is cut counts as spent until a person proves otherwise |
 | **Traces** | Optional, and off by default: OpenTelemetry with the names of OpenInference, to see each step in Phoenix on the same Mac. For each fact: the search, the fragments with their score, the answer, the time and the cost. It refuses any address that is not local, and never holds a key |
 
 Each fact ends in one state, and **a sentence is worth what its worst fact is worth:**
@@ -49,10 +49,17 @@ Each fact ends in one state, and **a sentence is worth what its worst fact is wo
 | `no_fact` | A question or a transition. Refused if it has a figure, a date or a name | Yes |
 | `needs_context` | True, and misleading as it is written, such as the 424 m | After a person sees it |
 | `conflict` | One source backs it and another denies it | After a person chooses |
+| `not_checked` | Nobody looked at it, or something changed since then | No |
 | `unsupported` | No approved source says it | No |
 | `contradicted` | A source says something else | No |
 
 A figure that was badly read also waits for a person, whatever its state is.
+
+**A verdict is only for what was checked.** Each one keeps the version of its sentence, its sources, the model and the rule. If one changes, it goes back to `not_checked`, and what a person accepted does too.
+
+**Only what fails is written again.** A sentence that is approved is never touched. One that fails has two tries, and then it is marked and the run goes on. At the end the whole script is read, because two sentences that are backed can deny each other.
+
+**A run ends in one of four ways, and says which:** `complete`, `no_budget`, `stuck` or `environment`. If it says none, it was cut in the middle, and it can go on from there.
 
 **Instructions inside a source do nothing.** The steps that read sources have no tools, their answer has a fixed shape, and code checks every id and quote. Approving a source is not available to any model.
 
@@ -64,7 +71,7 @@ A figure that was badly read also waits for a person, whatever its state is.
 - **The owner reviews 10 of the 50,** chosen by a seed. Then the set is frozen, before the first run. Ten others are for tuning.
 - **Two systems, with the same model:** this one, and both sources whole in the prompt. They are 285,173 tokens, counted, with 142,853 of the 965-D.
 - **Two errors, never one average:** false sentences that pass, and true ones that are rejected. How many true ones are lost because of the scan is counted apart.
-- **Each error gets its cause,** from the traces: the fragment was not found, it was found and not used, or it was misread.
+- **Each error gets its cause,** from the traces: the fragment was not found, it was found and not used, it was misread, or the code refused a verdict that was right.
 - **20 is a small number.** Even with 0 of 20 false ones passing, the real rate could be up to 14% (95% confidence, one side). The report will say so.
 
 ## Five decisions, approved on 2026-12-30
