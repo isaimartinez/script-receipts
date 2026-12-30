@@ -50,4 +50,9 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: uv sync --all-extras --locked
+      # The job above uses the PostgreSQL of a service. This one uses the embedded one, as a new user does.
+      - name: The embedded PostgreSQL works on this machine
+        run: |
+          lscpu | grep 'Model name'
+          uv run python -c "from receipts import db; db.migrate()" || { tail -40 data/db/log; exit 1; }
       - run: uv run python scripts/see-it-fail.py
