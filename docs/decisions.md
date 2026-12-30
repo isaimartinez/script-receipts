@@ -51,7 +51,7 @@ The owner can change any of them.
 | --- | --- |
 | **No other model answers if Opus refuses** | The API can pass a refusal to another model. The test compares models, so a mixed answer would spoil it. The sentence stays not checked |
 | **The ledger is one for each data folder** | The test has its own folder, so that its approvals do not mix with the real ones. The limit of the ledger is then for each folder, and **the limit of the key in the Console is the one for everything** |
-| **An embedded PostgreSQL by default** | It needs no Docker and no server. With `DATABASE_URL` it uses another one |
+| **An embedded PostgreSQL by default** | It needs no Docker and no server. With `DATABASE_URL` it uses another one. The price: on Linux, version 0.7.2 of its package dies with "illegal instruction" on some processors, because it builds pgvector without `OPTFLAGS=""`. It worked on 3 models of processor of GitHub and died on an AMD EPYC 7763. The tool then says to use `compose.yaml` |
 | **The version of the rule is a hash of the code that checks** | Nobody has to remember to raise a number. The price: a change that only makes the search faster also sends every verdict back |
 | **The client of the model does not trace by itself** | Its own traces would count each call twice, and save the ids of the account |
 | **A doubtful figure stops a sentence even if the fact does not use it** | It is strict. In one real script it stopped a true sentence, because its quote had an area read as "18~" |

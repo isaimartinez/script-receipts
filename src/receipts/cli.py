@@ -315,14 +315,16 @@ def main() -> None:
     args = parser().parse_args()
     if args.run not in (_serve, _mcp):
         trace.start()
-        db.migrate()
     try:
+        if args.run not in (_serve, _mcp):
+            db.migrate()
         args.run(args)
     except (
         sources.SourceError,
         store.ScriptError,
         ModelError,
         ledger.SpendLimit,
+        db.NoDatabase,
         FileNotFoundError,
         ValueError,
     ) as error:

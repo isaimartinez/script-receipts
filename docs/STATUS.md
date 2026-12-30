@@ -1,6 +1,6 @@
 # Status
 
-**Now, on 2026-12-30:** phases 1, 2 and 4 are built. Phase 3 is ready and locked: it waits for the owner's review of 10 sentences. Of phase 5 there is the CI, with one of its two jobs failing, and the comparison. The repository is public, and nothing is deployed.
+**Now, on 2026-12-30:** phases 1, 2 and 4 are built. Phase 3 is ready and locked: it waits for the owner's review of 10 sentences. Of phase 5 there is the CI and the comparison. The repository is public, and nothing is deployed.
 
 | Phase | State |
 | --- | --- |
@@ -9,7 +9,7 @@
 | 2. A script with backing for each fact | Done |
 | 3. The test | The runner and [the 60 sentences](../eval/README.md) are ready. Only the 10 for tuning have run |
 | 4. MCP and [the format](script-format.md) | Done. Tried with a real client, and not yet from a chat with Claude |
-| 5. AWS, CI and records | CI: `check` passes and `see-it-fail` does not, see below. [The options of AWS](aws-options.md) wait for a choice. Records, time, cost and limit: done |
+| 5. AWS, CI and records | The CI runs on GitHub. [The options of AWS](aws-options.md) wait for a choice. Records, time, cost and limit: done |
 
 ## What was measured
 
@@ -26,9 +26,9 @@
 - The rejected one is `t04`. It says "four" of something that the source lists by name, with no number. The lock of the figures refused it, as it was designed to.
 - The rows of the whole prompt are from before the last changes, which do not touch them.
 
-**Other checks:** 180 tests. 37 things were broken on purpose, one at a time, and each one was seen by its test. Phoenix 23.5.0 was tried for real: it listened only on this machine, had no connection to others while it was looked at, and the key was not in its files.
+**Other checks:** 183 tests. 39 things were broken on purpose, one at a time, and each one was seen by its test. Phoenix 23.5.0 was tried for real: it listened only on this machine, had no connection to others while it was looked at, and the key was not in its files.
 
-**The first CI run, on 2026-12-30:** `check` passed, with 179 tests on the PostgreSQL of the job. `see-it-fail` did not: on Ubuntu, each test that uses the embedded PostgreSQL ended in an error, and the script does not count an error as a break that was seen. The cause is not known yet, because the script hid it. Now it prints it. **Until it is fixed, on Linux use `DATABASE_URL` with a PostgreSQL that has pgvector.** The embedded one was only seen working on a Mac.
+**The CI on GitHub, on 2026-12-30:** the first run failed in `see-it-fail`, and the next ones passed with nothing fixed. The same job was repeated on other machines until the log said why: the embedded PostgreSQL dies with "illegal instruction" when it loads pgvector on an AMD EPYC 7763. Its package builds pgvector for the processor of the machine that builds it. Now the CI uses a PostgreSQL that does not depend on that, and the tool says what to do when it happens.
 
 ## Spent on the API
 

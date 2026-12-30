@@ -25,6 +25,13 @@ uv run receipts approve usgs-b965d
 uv run receipts write "How the volcano was born" --seconds 30
 ```
 
+**On Linux,** the database that starts by itself can fail on some processors, and it then says so. Use the one of `compose.yaml`:
+
+```bash
+docker compose up -d
+export DATABASE_URL=postgresql://receipts:receipts@localhost:5433/receipts
+```
+
 Then `show`, `continue`, `accept`, `export` and `spend`. All of them are in `uv run receipts --help`. The spending limit is 30 USD until you set `RECEIPTS_SPEND_LIMIT_USD`.
 
 **From Claude, by MCP.** It can write and check scripts, and it cannot approve sources:

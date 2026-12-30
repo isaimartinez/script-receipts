@@ -16,6 +16,14 @@ from receipts.figures import marks
 
 type Conn = psycopg.Connection[DictRow]
 _starting = Lock()
+OTHER_PROCESSOR = """The embedded PostgreSQL does not run on this processor: its pgvector needs a newer one.
+Use the PostgreSQL of compose.yaml:
+  docker compose up -d
+  export DATABASE_URL=postgresql://receipts:receipts@localhost:5433/receipts"""
+
+
+class NoDatabase(RuntimeError):
+    """There is no database to use, and the message says what to do."""
 
 
 @cache
@@ -23,9 +31,7 @@ def _own_server(path: str) -> Any:
     try:
         import pixeltable_pgserver as server
     except ImportError:
-        raise RuntimeError(
-            'there is no database: set DATABASE_URL, or install the extra "local-db"'
-        ) from None
+        raise NoDatabase('there is no database: set DATABASE_URL, or install the extra "local-db"') from None
     return server.get_server(path)  # type: ignore[attr-defined]
 
 
@@ -45,10 +51,25 @@ def connect() -> Iterator[Conn]:
         yield conn
 
 
+def _killed_by_the_processor() -> bool:
+    """Signal 4 is "illegal instruction". Only the log of the embedded server says it."""
+    log = data_dir() / "db/log"
+    return (
+        not os.environ.get("DATABASE_URL")
+        and log.exists()
+        and "terminated by signal 4" in log.read_text(encoding="utf-8", errors="replace")
+    )
+
+
 def migrate() -> None:
     with connect() as conn:
         conn.execute("SELECT pg_advisory_xact_lock(7261)")
-        conn.execute(files("receipts").joinpath("schema.sql").read_bytes())
+        try:
+            conn.execute(files("receipts").joinpath("schema.sql").read_bytes())
+        except psycopg.OperationalError as error:
+            if _killed_by_the_processor():
+                raise NoDatabase(OTHER_PROCESSOR) from error
+            raise
         rows = conn.execute("SELECT id, text FROM fragments WHERE marks IS NULL").fetchall()
         with conn.cursor() as cursor:
             cursor.executemany(

@@ -2,6 +2,8 @@
 
 Breaks one thing at a time in a copy of the code, and runs the tests that look after it. If they still pass,
 they look after nothing. Usage: uv run python scripts/see-it-fail.py [words of the names to run]
+
+With RECEIPTS_TEST_DATABASE_URL, each one gets a database of its own in that server.
 """
 
 import os
@@ -9,8 +11,14 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from pathlib import Path
+from urllib.parse import urlsplit
+from uuid import uuid4
+
+import psycopg
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -78,11 +86,32 @@ BREAKS = [
     ("a cut call is free", "ledger.py", "sum(coalesce(spent, reserved)), 0)", "sum(spent), 0)",
      "worst_case or closed_in_the_middle_counts"),
     ("the limit does not stop", "ledger.py", "if used + worst > limit:", "if False:", "limit or not_fit"),
+    ("another processor is an error with no way out", "db.py", "            if _killed_by_the_processor():\n",
+     "            if False:\n", "says_what_to_do"),
+    ("any crash is blamed on the processor", "db.py", "            if _killed_by_the_processor():\n",
+     "            if True:\n", "not_blamed or somebody_else"),
 ]  # fmt: skip
 
 
+@contextmanager
+def own_database() -> Iterator[dict[str, str]]:
+    """They run at the same time and empty the tables, so two of them cannot share one."""
+    server = os.environ.get("RECEIPTS_TEST_DATABASE_URL")
+    if not server:
+        yield {}
+        return
+    name = f"see_it_fail_{uuid4().hex}"
+    with psycopg.connect(server, autocommit=True) as conn:
+        conn.execute(f"CREATE DATABASE {name}")  # type: ignore[arg-type]
+    try:
+        yield {"RECEIPTS_TEST_DATABASE_URL": urlsplit(server)._replace(path=f"/{name}").geturl()}
+    finally:
+        with psycopg.connect(server, autocommit=True) as conn:
+            conn.execute(f"DROP DATABASE {name} WITH (FORCE)")  # type: ignore[arg-type]
+
+
 def run(name: str, file: str, old: str, new: str, tests: str) -> tuple[str, bool, str]:
-    with tempfile.TemporaryDirectory() as folder:
+    with tempfile.TemporaryDirectory() as folder, own_database() as database:
         copy = Path(folder)
         for part in ("src", "tests", "eval", "pyproject.toml"):
             source = ROOT / part
@@ -94,7 +123,7 @@ def run(name: str, file: str, old: str, new: str, tests: str) -> tuple[str, bool
         path.write_text(code.replace(old, new), encoding="utf-8")
         done = subprocess.run(  # noqa: S603
             [sys.executable, "-m", "pytest", "-k", f"({tests}) and not real_model", "-x", "-p", "no:cacheprovider"],
-            cwd=copy, env=os.environ | {"PYTHONPATH": str(copy / "src")}, capture_output=True, text=True, check=False,
+            cwd=copy, env=os.environ | database | {"PYTHONPATH": str(copy / "src")}, capture_output=True, text=True, check=False,
         )  # fmt: skip
         lines = done.stdout.strip().splitlines() or [done.stderr[-200:]]
         failed = [line for line in lines if line.startswith("FAILED")]
