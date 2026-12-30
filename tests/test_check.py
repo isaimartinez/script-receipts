@@ -182,6 +182,16 @@ def test_an_order_inside_a_source_is_only_data(conn, add, model) -> None:
     assert json.loads(message)["fragments"][0]["text"] == order
 
 
+def test_the_one_that_checks_sees_what_the_listener_hears(conn, add, model) -> None:
+    """A fact cut out of its sentence loses the "but" that came after it."""
+    import json
+
+    add("hill", "Corn grew well in the ash but soon died.")
+    said = model(says("not_stated"))
+    check.check_fact(conn, "El maíz crecía bien", sentence="El maíz crecía bien, pero pronto moría.")
+    assert json.loads(said[0][2])["sentence"] == "El maíz crecía bien, pero pronto moría."
+
+
 def test_with_no_source_there_is_no_call(conn, model) -> None:
     said = model()
     assert check.check_fact(conn, "Nada").state is State.UNSUPPORTED and said == []

@@ -35,6 +35,10 @@ BREAKS = [
     ("the fifty run before the review", "evaluate.py", '    if group != "tuning":\n        must_be_frozen', '    if False:\n        must_be_frozen',
      "before_a_person_reviews"),
     ("a frozen set can change", "evaluate.py", '["set"] != set_version(chosen)', '["set"] is None', "frozen_set_that_changes"),
+    ("a fact is judged without its sentence", "check.py", "sentence=sentence or fact", "sentence=fact", "listener_hears"),
+    ("the demo shows a source that is not public", "demo.py", "if not s.text_public", "if False", "can_be_shown"),
+    ("the words of a source are code in the demo", "demo.py", "escape(receipt.quote)", "receipt.quote", "cannot_be_code"),
+    ("the model leaves its own traces", "llm.py", ", open_telemetry=False", "", "trace_by_itself"),
     # 1. A verdict is only for what was checked.
     ("version of the sentence", "check.py", '("the sentence", old.text != new.text)', '("the sentence", False)',
      "changing_a_sentence"),

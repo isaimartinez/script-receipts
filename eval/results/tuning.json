@@ -22,9 +22,9 @@
     "causes": {
       "refused_by_code": 1
     },
-    "usd": 0.2809,
-    "seconds_each": 13.6,
-    "rule": "c72b8fa8436ce524",
+    "usd": 0.2865,
+    "seconds_each": 4.2,
+    "rule": "99ec3ee6fd9edc13",
     "set": "03de7891154dd7ff"
   },
   {
@@ -50,9 +50,9 @@
     "causes": {
       "refused_by_code": 1
     },
-    "usd": 0.0549,
-    "seconds_each": 14.9,
-    "rule": "c72b8fa8436ce524",
+    "usd": 0.0553,
+    "seconds_each": 5.7,
+    "rule": "99ec3ee6fd9edc13",
     "set": "03de7891154dd7ff"
   },
   {

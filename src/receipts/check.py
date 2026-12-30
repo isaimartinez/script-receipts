@@ -85,11 +85,14 @@ Verdicts:
 - "supported": the fragments say it. Every part of the fact is there: who, what, where, how many and when.
 - "needs_context": the fragments say it, and a normal listener would still understand something false, because \
 the same sources say something that changes its meaning. Such as a total height, when most of it is buried. Say \
-in "why" what is missing. Do not use it for a detail that would only be nice to know.
+in "why" what is missing. Do not use it for a detail that would only be nice to know, or if the sentence that the \
+listener hears already says what is missing.
 - "contradicted": the fragments say something that cannot be true at the same time as the fact.
 - "not_stated": anything else. Also when they only talk about the same subject, or say something close.
 
 Rules:
+- "sentence" is what the listener hears, with this fact inside. It only helps to decide "needs_context". It is \
+not a source: it never backs a fact.
 - Put in "supports" the shortest exact quotes that together have every part of the fact, with every figure, date \
 and name. If the year is in one place and the day in another, use two quotes.
 - Put in "denies" the quotes that say something incompatible, even if others support the fact. Two sources that \
@@ -129,11 +132,11 @@ def keep_everything(sentence: str, result: Split) -> Split:
     return Split(facts=[sentence] if changed else facts, searches=result.searches, no_fact=None)
 
 
-def verify(fact: str, found: list[Found], *, model: str = ledger.OPUS) -> Verdict:
+def verify(fact: str, found: list[Found], *, sentence: str, model: str = ledger.OPUS) -> Verdict:
     fragments = [
         {"fragment": n, "source": f.source_id, "page": f.page, "text": f.text} for n, f in enumerate(found, 1)
     ]
-    message = json.dumps({"fact": fact, "fragments": fragments}, ensure_ascii=False)
+    message = json.dumps({"fact": fact, "sentence": sentence, "fragments": fragments}, ensure_ascii=False)
     return llm.ask("verify", Verdict, VERIFY, message, model=model).value
 
 
@@ -261,7 +264,7 @@ def check_fact(
         found = look(conn, fact, cited or [], searches or [], source_ids)
         stamp = _stamp(conn, sentence or fact, fact, found, model)
         if found:
-            result = judge(conn, fact, found, verify(fact, found, model=model))
+            result = judge(conn, fact, found, verify(fact, found, sentence=sentence or fact, model=model))
         else:
             result = Fact(text=fact, state=State.UNSUPPORTED, why="No approved source talks about it.")
         result.stamp, result.cited, result.searches = stamp, cited or [], searches or []
