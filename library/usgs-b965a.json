@@ -1,0 +1,19 @@
+{
+  "id": "usgs-b965a",
+  "title": "Erosion studies at Parícutin, State of Michoacán, Mexico. USGS Bulletin 965-A",
+  "authors": "Kenneth Segerstrom",
+  "url": "https://pubs.usgs.gov/bul/0965a/report.pdf",
+  "read_on": "2026-12-30",
+  "language": "en",
+  "license": "Public domain in the United States: USGS-authored or produced data and information. Its photos can be of others",
+  "license_url": "https://www.usgs.gov/faqs/are-usgs-reportspublications-copyrighted",
+  "text_public": true,
+  "fixes": {
+    "Parfcutin": "Parícutin",
+    "Parlcutin": "Parícutin",
+    "Partcutin": "Parícutin",
+    "Par!cutin": "Parícutin",
+    "Par(cutin": "Parícutin",
+    "Par:icutin": "Parícutin"
+  }
+}
