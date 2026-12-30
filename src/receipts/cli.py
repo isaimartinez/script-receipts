@@ -6,7 +6,7 @@ import sys
 from decimal import Decimal
 from pathlib import Path
 
-from receipts import config, db, ledger, search, sources, store, trace, write
+from receipts import config, db, demo, ledger, search, sources, store, trace, write
 from receipts.llm import ModelError
 from receipts.script import End, Script, report
 
@@ -142,6 +142,15 @@ def _export(args: argparse.Namespace) -> None:
         print(out)
 
 
+def _demo(args: argparse.Namespace) -> None:
+    with db.connect() as conn:
+        words = demo.page(conn, [store.load(conn, i) for i in args.ids])
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(words, encoding="utf-8")
+    print(out)
+
+
 def _spend(_: argparse.Namespace) -> None:
     with db.connect() as conn:
         for purpose, model, calls, used in ledger.by_purpose(conn):
@@ -269,6 +278,11 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("id")
     p.add_argument("--out")
     p.set_defaults(run=_export)
+
+    p = commands.add_parser("demo", help="a page with finished scripts, with no server and no key")
+    p.add_argument("ids", nargs="+")
+    p.add_argument("--out", default="data/demo/index.html")
+    p.set_defaults(run=_demo)
 
     p = commands.add_parser("spend", help="what the calls to the models cost")
     p.set_defaults(run=_spend)

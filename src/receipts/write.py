@@ -8,6 +8,7 @@ continuing does not pay for it again.
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor
+from contextvars import copy_context
 from datetime import UTC, datetime
 
 import psycopg
@@ -220,6 +221,13 @@ def check_script(
 
 def go_on(conn: Conn, script: Script, workers: int = 1) -> Script:
     """Does only what is missing. Sentences that are approved are not checked or written again."""
+    with trace.step("script", "CHAIN", **{SpanAttributes.INPUT_VALUE: script.title}) as span:
+        _go_on(conn, script, workers)
+        trace.put(span, {SpanAttributes.OUTPUT_VALUE: script.run.end.value if script.run else None})
+    return script
+
+
+def _go_on(conn: Conn, script: Script, workers: int) -> None:
     script.run = None
     store.save(script)
     try:
@@ -240,7 +248,6 @@ def go_on(conn: Conn, script: Script, workers: int = 1) -> Script:
     if not conn.closed:
         script.sources = notes(conn, script)
     store.save(script)
-    return script
 
 
 def _check_at_once(script: Script, workers: int) -> None:
@@ -259,7 +266,10 @@ def _check_at_once(script: Script, workers: int) -> None:
             stopped.append(error)
 
     with ThreadPoolExecutor(workers) as pool:
-        list(pool.map(one, range(len(script.sentences))))
+        # Each thread gets a copy of the context, so its steps stay under the same trace.
+        jobs = [pool.submit(copy_context().run, one, at) for at in range(len(script.sentences))]
+        for job in jobs:
+            job.result()
     if stopped:
         raise stopped[0]
 
@@ -292,6 +302,14 @@ def _finish_sentence(conn: Conn, script: Script, at: int) -> None:
 
 def _check_missing(conn: Conn, script: Script, at: int) -> None:
     sentence = script.sentences[at]
+    if sentence.stamp and all(f.state is not State.NOT_CHECKED for f in sentence.facts):
+        return
+    with trace.step("sentence", "CHAIN", **{SpanAttributes.INPUT_VALUE: sentence.text}) as span:
+        _check_sentence(conn, script, sentence, at)
+        trace.put(span, {SpanAttributes.OUTPUT_VALUE: sentence.state.value})
+
+
+def _check_sentence(conn: Conn, script: Script, sentence: Sentence, at: int) -> None:
     if sentence.stamp is None:
         parts = check.split(sentence.text, [s.text for s in script.sentences[:at]])
         sentence.facts = [Fact(text=f, searches=parts.to_search(n)) for n, f in enumerate(parts.facts)]

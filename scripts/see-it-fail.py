@@ -89,7 +89,7 @@ def run(name: str, file: str, old: str, new: str, tests: str) -> tuple[str, bool
             return name, False, f"the code to break is {code.count(old)} times in {file}: update this script"
         path.write_text(code.replace(old, new), encoding="utf-8")
         done = subprocess.run(  # noqa: S603
-            [sys.executable, "-m", "pytest", "-k", tests, "-x", "-p", "no:cacheprovider"],
+            [sys.executable, "-m", "pytest", "-k", f"({tests}) and not real_model", "-x", "-p", "no:cacheprovider"],
             cwd=copy, env=os.environ | {"PYTHONPATH": str(copy / "src")}, capture_output=True, text=True, check=False,
         )  # fmt: skip
         lines = done.stdout.strip().splitlines() or [done.stderr[-200:]]

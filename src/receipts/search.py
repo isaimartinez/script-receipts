@@ -100,21 +100,18 @@ def _search(conn: Conn, query: str, source_ids: list[str] | None) -> list[Found]
           SELECT (quote_literal(lexeme))::tsquery AS q FROM unnest(
             to_tsvector('english', %(folded)s) || to_tsvector('spanish', %(folded)s)
             || to_tsvector('simple', %(folded)s))
-        ), worth AS (
-          -- A word that is everywhere, such as the name of the subject, is worth almost nothing.
-          SELECT q, ln(1 + n / (SELECT count(*) FROM allowed WHERE words @@ q)) AS w FROM asked, size
-          WHERE EXISTS (SELECT 1 FROM allowed WHERE words @@ q)
         ), by_words AS (
-          SELECT id, row_number() OVER (ORDER BY sum(w) DESC, id) AS n
-          FROM allowed JOIN worth ON words @@ q GROUP BY id ORDER BY n LIMIT %(depth)s
+          -- A word that is everywhere, such as the name of the subject, is worth almost nothing.
+          -- Its count is a window, so it is made once for each word and not once for each match.
+          SELECT id, row_number() OVER (ORDER BY round(sum(w)::numeric, 9) DESC, id) AS n FROM (
+            SELECT id, ln(1 + n / count(*) OVER (PARTITION BY q::text)) AS w
+            FROM allowed JOIN asked ON words @@ q CROSS JOIN size
+          ) AS hits GROUP BY id ORDER BY n LIMIT %(depth)s
         ), by_marks AS (
-          SELECT id, row_number() OVER (ORDER BY sum(w) DESC, meaning <=> %(vector)s::vector, id) AS n
-          FROM allowed JOIN (
-            SELECT m, ln(1 + n / (SELECT count(*) FROM allowed WHERE marks @> ARRAY[m])) AS w
-            FROM unnest(%(marks)s::text[]) AS m, size
-            WHERE EXISTS (SELECT 1 FROM allowed WHERE marks @> ARRAY[m])
-          ) AS figure ON marks @> ARRAY[m]
-          GROUP BY id, meaning ORDER BY n LIMIT %(depth)s
+          SELECT id, row_number() OVER (ORDER BY round(sum(w)::numeric, 9) DESC, min(far), id) AS n FROM (
+            SELECT id, meaning <=> %(vector)s::vector AS far, ln(1 + n / count(*) OVER (PARTITION BY m)) AS w
+            FROM allowed JOIN unnest(%(marks)s::text[]) AS m ON marks @> ARRAY[m] CROSS JOIN size
+          ) AS hits GROUP BY id ORDER BY n LIMIT %(depth)s
         ), by_meaning AS (
           SELECT id, 1 - (meaning <=> %(vector)s::vector) AS close,
                  row_number() OVER (ORDER BY meaning <=> %(vector)s::vector, id) AS n

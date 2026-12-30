@@ -47,7 +47,8 @@ class Answer[T: BaseModel]:
 @cache
 def _client() -> anthropic.Anthropic:
     try:
-        return anthropic.Anthropic(timeout=180.0)
+        # Its own traces would count each call twice, and save the ids of the account.
+        return anthropic.Anthropic(timeout=180.0, open_telemetry=False)
     except anthropic.AnthropicError:
         raise Unreachable("set ANTHROPIC_API_KEY to write or check a script") from None
 

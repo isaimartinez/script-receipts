@@ -53,3 +53,30 @@ def test_a_search_leaves_its_fragments_and_scores(conn, add, spans) -> None:
     assert span.attributes["openinference.span.kind"] == "RETRIEVER"
     assert span.attributes["retrieval.documents.0.document.id"].startswith("hill:p1:")
     assert span.attributes["retrieval.documents.0.document.score"] > 0
+
+
+def test_the_client_of_the_model_does_not_trace_by_itself(monkeypatch, spans) -> None:
+    import anthropic
+
+    from receipts import llm
+
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "not-a-key")
+    monkeypatch.setenv("ANTHROPIC_BASE_URL", "http://127.0.0.1:9")  # nobody listens there
+    llm._client.cache_clear()
+    client = llm._client().with_options(max_retries=0)
+    llm._client.cache_clear()
+    with pytest.raises(anthropic.APIConnectionError):
+        client.models.list()
+    assert spans.get_finished_spans() == ()
+
+
+def test_the_steps_of_a_script_are_under_one_trace(conn, add, model, spans) -> None:
+    from receipts import write
+    from receipts.check import Split, WholeScript
+
+    add("hill", "The hill is 336 meters high.")
+    conn.commit()
+    model(*[Split(facts=[], searches=[], no_fact="a question")] * 3, WholeScript(clashes=[]))
+    write.check_script(conn, "x", ["¿Sí?", "¿No?", "¿Y qué?"], workers=3)
+    done = spans.get_finished_spans()
+    assert [s.name for s in done].count("sentence") == 3 and len({s.context.trace_id for s in done}) == 1
