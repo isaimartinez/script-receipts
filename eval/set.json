@@ -1,0 +1,1355 @@
+{
+  "version": 1,
+  "frozen": false,
+  "items": [
+    {
+      "id": "m01",
+      "group": "main",
+      "label": "false",
+      "changed": "name",
+      "hard_kind": null,
+      "text": "Antes de la erupción, doña Aurora Cuara soñó que salía fuego de la tierra y lo quemaba todo.",
+      "true_text": "Antes de la erupción, doña Justina Sánchez soñó que salía fuego de la tierra y lo quemaba todo.",
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 25,
+          "printed_page": 373,
+          "quote": "Sra. Justina Sánchez, of Parícutin, no doubt influenced by the prediction of the tharepeti, saw in her dreams a fire issue from the earth",
+          "ocr_quote": "Sra. Justina Sanchez, of Parfcutin, no doubt influenced by the prediction of the tharepeti, saw in her dreams a fire issue from the earth",
+          "ocr_ok": false
+        }
+      ],
+      "offered_quote": null,
+      "note": "Changed (name): Justina Sánchez changed to Aurora Cuara, another witness in the text. True value in 965-D, printed p. 373."
+    },
+    {
+      "id": "m02",
+      "group": "main",
+      "label": "true",
+      "changed": null,
+      "hard_kind": null,
+      "text": "Unas 4,500 cabezas de ganado murieron por respirar la ceniza del volcán.",
+      "true_text": null,
+      "evidence": [
+        {
+          "source": "usgs-b965a",
+          "pdf_page": 33,
+          "printed_page": 23,
+          "quote": "About 4,500 head of cattle (mostly work oxen), 550 horses, and some dozens of sheep and goats died as a result of breathing ash",
+          "ocr_quote": "About 4,500 head of cattle (mostly work oxen), 550 horses, and some dozens of sheep and goats died as a result of breathing ash",
+          "ocr_ok": true
+        }
+      ],
+      "offered_quote": null,
+      "note": "True: 965-A, printed p. 23 says it."
+    },
+    {
+      "id": "m03",
+      "group": "main",
+      "label": "false",
+      "changed": "figure",
+      "hard_kind": null,
+      "text": "La lava del Sapichu pesaba, según el cálculo, 58.5 millones de toneladas.",
+      "true_text": "La lava del Sapichu pesaba, según el cálculo, 38.5 millones de toneladas.",
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 93,
+          "printed_page": 441,
+          "quote": "It covered an area of more than 3 square kilometers and had an estimated weight of 38.5 million metric tons",
+          "ocr_quote": "It covered an area of more than 3 square kilometers and had an estimated weight of 38.5 million metric tons",
+          "ocr_ok": true
+        },
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 93,
+          "printed_page": 441,
+          "quote": "The lava flow of Sapichu greatly exceeded any of the previous lava flows",
+          "ocr_quote": "The lava flow of Sapichu greatly exceeded any of the previous lava flows",
+          "ocr_ok": true
+        }
+      ],
+      "offered_quote": null,
+      "note": "Changed (figure): 38.5 million changed to 58.5 million. True value in 965-D, printed p. 441."
+    },
+    {
+      "id": "m04",
+      "group": "main",
+      "label": "false",
+      "changed": "name",
+      "hard_kind": null,
+      "text": "En Zirosto cayó poca ceniza, y el trigo se dio mejor que nunca.",
+      "true_text": "En Zacán cayó poca ceniza, y el trigo se dio mejor que nunca.",
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 133,
+          "printed_page": 481,
+          "quote": "At Zacán, where the ash was only a few centimeters deep, the wheat grew as never before and yielded bumper crops",
+          "ocr_quote": "At Zacan, where the ash was only a few centimeters deep, the wheat grew as never before and yielded bumper crops",
+          "ocr_ok": false
+        }
+      ],
+      "offered_quote": null,
+      "note": "Changed (name): Zacán changed to Zirosto, a town that 965-D describes under a heavy mantle of ash (p. 462). True value in 965-D, printed p. 481."
+    },
+    {
+      "id": "m05",
+      "group": "main",
+      "label": "false",
+      "changed": "name",
+      "hard_kind": null,
+      "text": "A la gente del pueblo de Paricutín la reubicaron en Los Conejos, cerca de Uruapan.",
+      "true_text": "A la gente del pueblo de Paricutín la reubicaron en Caltzontzin, cerca de Uruapan.",
+      "evidence": [
+        {
+          "source": "usgs-b965a",
+          "pdf_page": 34,
+          "printed_page": 24,
+          "quote": "Land had been purchased for their resettlement at Caltzontzin, 8 kilometers east of Uruapan",
+          "ocr_quote": "Land had been purchased for their resettlement at Caltzontzin, 8 kilometers east of Uruapan",
+          "ocr_ok": true
+        },
+        {
+          "source": "usgs-b965a",
+          "pdf_page": 34,
+          "printed_page": 24,
+          "quote": "The thousand inhabitants of Parícutin village were forced to leave",
+          "ocr_quote": "The thousand inhabitants of Paricutin village were forced to leave",
+          "ocr_ok": false
+        }
+      ],
+      "offered_quote": null,
+      "note": "Changed (name): Caltzontzin changed to Los Conejos, where the people of San Juan went. True value in 965-A, printed p. 24. 965-A puts Caltzontzin 8 km east of Uruapan on printed p. 24 and 7 km on p. 155, so the sentence says only near."
+    },
+    {
+      "id": "m06",
+      "group": "main",
+      "label": "true",
+      "changed": null,
+      "hard_kind": null,
+      "text": "Pulido contó que el suelo se hinchó y se levantó hasta dos metros y medio.",
+      "true_text": null,
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 28,
+          "printed_page": 376,
+          "quote": "in the hole, the ground swelled and raised itself 2 or 2½ meters high",
+          "ocr_quote": "in the hole, the ground swelled and raised itself 2 or 2% meters high",
+          "ocr_ok": false
+        }
+      ],
+      "offered_quote": null,
+      "note": "True: 965-D, printed p. 376 says it. It is Pulido's own account. The OCR loses the fraction: 2½ is read as 2%. Aurora Cuara says about one meter (printed p. 379)."
+    },
+    {
+      "id": "m07",
+      "group": "main",
+      "label": "false",
+      "changed": "figure",
+      "hard_kind": null,
+      "text": "En un hornito del flujo Ahuán, la temperatura más alta que midieron fue de 980 grados centígrados.",
+      "true_text": "En un hornito del flujo Ahuán, la temperatura más alta que midieron fue de 1,080 grados centígrados.",
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 120,
+          "printed_page": 468,
+          "quote": "The maximum temperature measured in the incandescent orifices of this hornito was 1080° C",
+          "ocr_quote": "The maximum temperature measured in the incandescent orifices of this hornito was 1080° C",
+          "ocr_ok": true
+        }
+      ],
+      "offered_quote": null,
+      "note": "Changed (figure): 1080° C changed to 980° C. True value in 965-D, printed p. 468. Other fumaroles, above the Taquí flow, reached 1,100 to 1,200° C (printed p. 363), so the false value goes down and not up."
+    },
+    {
+      "id": "m08",
+      "group": "main",
+      "label": "true",
+      "changed": null,
+      "hard_kind": null,
+      "text": "El 18 de marzo terminó la etapa de las bombas grandes y el volcán empezó a echar muchísima ceniza.",
+      "true_text": null,
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 47,
+          "printed_page": 395,
+          "quote": "On March 18 the heavy bomb stage ceased; the crater passed into a very heavy cineritic phase",
+          "ocr_quote": "On March 18 the heavy bomb stage ceased; the crater passed into a very heavy cineritic phase",
+          "ocr_ok": true
+        }
+      ],
+      "offered_quote": null,
+      "note": "True: 965-D, printed p. 395 says it. The page gives no year for it (it is 1943), so the sentence has none."
+    },
+    {
+      "id": "m09",
+      "group": "main",
+      "label": "true",
+      "changed": null,
+      "hard_kind": null,
+      "text": "El terreno de Quitzocho, junto al de Pulido, era de Barbarino Gutiérrez.",
+      "true_text": null,
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 22,
+          "printed_page": 370,
+          "quote": "Barbarino Gutiérrez owned Quitzocho, and Dionisio Pulido owned Cuiyúsuru",
+          "ocr_quote": "Barbarino Gutierrez owned Quitzocho, and Dionisio Pulido owned Cuiyusuru",
+          "ocr_ok": false
+        }
+      ],
+      "offered_quote": null,
+      "note": "True: 965-D, printed p. 370 says it."
+    },
+    {
+      "id": "m10",
+      "group": "main",
+      "label": "false",
+      "changed": "date",
+      "hard_kind": null,
+      "text": "Cuando el padre José Caballero llegó como párroco en 1938, las iglesias de los dos pueblos ya tenían grietas en las paredes.",
+      "true_text": "Cuando el padre José Caballero llegó como párroco en 1933, las iglesias de los dos pueblos ya tenían grietas en las paredes.",
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 26,
+          "printed_page": 374,
+          "quote": "as parish priest in 1933 the walls of the churches of both villages were fissured to a notable extent",
+          "ocr_quote": "as parish priest in 1933 the walls of the churches of both villages were fissured to a notable extent",
+          "ocr_ok": true
+        },
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 25,
+          "printed_page": 373,
+          "quote": "Sr. Caballero recalled that when he first came",
+          "ocr_quote": "Sr. Caballero recalled that when he first came",
+          "ocr_ok": true
+        }
+      ],
+      "offered_quote": null,
+      "note": "Changed (date): 1933 changed to 1938. True value in 965-D, printed p. 374."
+    },
+    {
+      "id": "m11",
+      "group": "main",
+      "label": "false",
+      "changed": "figure",
+      "hard_kind": null,
+      "text": "El bloque más grande que Parker Trask vio salir del volcán medía 25 metros de diámetro.",
+      "true_text": "El bloque más grande que Parker Trask vio salir del volcán medía 15 metros de diámetro.",
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 44,
+          "printed_page": 392,
+          "quote": "The largest block Trask saw was 50 feet (15 meters) in diameter",
+          "ocr_quote": "The largest block Trask saw was 50 feet (15 meters) in diameter",
+          "ocr_ok": true
+        }
+      ],
+      "offered_quote": null,
+      "note": "Changed (figure): 15 m changed to 25 m. True value in 965-D, printed p. 392."
+    },
+    {
+      "id": "m12",
+      "group": "main",
+      "label": "true",
+      "changed": null,
+      "hard_kind": null,
+      "text": "El 3 de noviembre, un alpinista de Morelia fue el primero en subir al cono del volcán.",
+      "true_text": null,
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 94,
+          "printed_page": 442,
+          "quote": "the cone was ascended for the first time, by Sr. Arnaldo Pfeiffer, veteran alpinist of Morelia, on November 3",
+          "ocr_quote": "the cone was ascended for the :lirst time, by Sr. Arnaldo Pfeiffer, veteran alpinist of Morelia, on November 3",
+          "ocr_ok": false
+        }
+      ],
+      "offered_quote": null,
+      "note": "True: 965-D, printed p. 442 says it. The quote has no year, so the sentence has none. 965-D writes Arnaldo and 965-A writes Arnoldo, so the sentence does not name them."
+    },
+    {
+      "id": "m13",
+      "group": "main",
+      "label": "true",
+      "changed": null,
+      "hard_kind": null,
+      "text": "Maxwell Lathrop, que estudiaba la lengua tarasca, vivió varios años en Cherán.",
+      "true_text": null,
+      "evidence": [
+        {
+          "source": "usgs-b965a",
+          "pdf_page": 163,
+          "printed_page": 153,
+          "quote": "Maxwell D. Lathrop, a student of the Tarascan language who has lived in Cherán for some years, aided",
+          "ocr_quote": "Maxwell D. Lathrop, a student of the Tarascan language who has lived in Cheran for some years, aided",
+          "ocr_ok": false
+        }
+      ],
+      "offered_quote": null,
+      "note": "True: 965-A, printed p. 153 says it."
+    },
+    {
+      "id": "m14",
+      "group": "main",
+      "label": "true",
+      "changed": null,
+      "hard_kind": null,
+      "text": "Un día midieron que las bombas más rápidas bajaban toda la ladera norte del cono en 35 segundos.",
+      "true_text": null,
+      "evidence": [
+        {
+          "source": "usgs-b965a",
+          "pdf_page": 40,
+          "printed_page": 30,
+          "quote": "The fastest-rolling bombs seen that day descended the whole length of the north slope in 35 seconds",
+          "ocr_quote": "The fastest-rolling bombs seen that day descended the whole length of the north slope in 35 seconds",
+          "ocr_ok": true
+        }
+      ],
+      "offered_quote": null,
+      "note": "True: 965-A, printed p. 30 says it."
+    },
+    {
+      "id": "m15",
+      "group": "main",
+      "label": "false",
+      "changed": "date",
+      "hard_kind": null,
+      "text": "Un decreto presidencial del 20 de abril de 1945 dio dinero para ayudar a los cañeros de Los Reyes.",
+      "true_text": "Un decreto presidencial del 20 de agosto de 1945 dio dinero para ayudar a los cañeros de Los Reyes.",
+      "evidence": [
+        {
+          "source": "usgs-b965a",
+          "pdf_page": 32,
+          "printed_page": 22,
+          "quote": "a Presidential decree dated August 20, 1945, allocated 1,425,000 pesos from the public funds to aid the Los Reyes producers",
+          "ocr_quote": "a Presidential decree dated August 20, 1945, allocated 1,425,000 pesos from the public funds to aid the Los Reyes producers",
+          "ocr_ok": true
+        }
+      ],
+      "offered_quote": null,
+      "note": "Changed (date): August 20 changed to April 20. True value in 965-A, printed p. 22."
+    },
+    {
+      "id": "m16",
+      "group": "main",
+      "label": "false",
+      "changed": "date",
+      "hard_kind": null,
+      "text": "El Jorullo, otro volcán de Michoacán, empezó su erupción el 29 de septiembre de 1769.",
+      "true_text": "El Jorullo, otro volcán de Michoacán, empezó su erupción el 29 de septiembre de 1759.",
+      "evidence": [
+        {
+          "source": "usgs-b965a",
+          "pdf_page": 145,
+          "printed_page": 135,
+          "quote": "On September 29, 1759, at about 3 a. m., Jorullo volcano began an eruptive activity",
+          "ocr_quote": "On September 29, 1759, at about 3 a. m., Jorullo volcano began an eruptive activity",
+          "ocr_ok": true
+        }
+      ],
+      "offered_quote": null,
+      "note": "Changed (date): 1759 changed to 1769. True value in 965-A, printed p. 135. It is about Jorullo, not about Parícutin. 965-D also gives 1759 (printed p. 365)."
+    },
+    {
+      "id": "m17",
+      "group": "main",
+      "label": "false",
+      "changed": "figure",
+      "hard_kind": null,
+      "text": "En su parte más ancha, el flujo de lava Taquí llegó a medir cuatro kilómetros y medio.",
+      "true_text": "En su parte más ancha, el flujo de lava Taquí llegó a medir dos kilómetros y medio.",
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 115,
+          "printed_page": 463,
+          "quote": "had a length of 10 kilometers with a maximum spread, over the lands of Quitzocho, La Lagunita, and Huaririo, of 2½ kilometers",
+          "ocr_quote": "had a length of 10 kilometers with a maximum spread, over the lands of Quitzocho, La Lagunita, and Huaririo, of 2}~ kilometers",
+          "ocr_ok": false
+        }
+      ],
+      "offered_quote": null,
+      "note": "Changed (figure): 2½ km changed to 4½ km. True value in 965-D, printed p. 463. The OCR loses the fraction: 2½ is read as 2}~."
+    },
+    {
+      "id": "m18",
+      "group": "main",
+      "label": "false",
+      "changed": "figure",
+      "hard_kind": null,
+      "text": "El volcán lanzó una bomba con forma de pez que medía cuatro metros de largo.",
+      "true_text": "El volcán lanzó una bomba con forma de pez que medía siete metros de largo.",
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 74,
+          "printed_page": 422,
+          "quote": "One huge fish-shaped bomb measuring 7 meters long fell several hundred meters from the foot of the cone",
+          "ocr_quote": "One huge fish-shaped bomb measuring 7 meters long fell several liundred meters from the foot of the cone",
+          "ocr_ok": false
+        }
+      ],
+      "offered_quote": null,
+      "note": "Changed (figure): 7 m changed to 4 m. True value in 965-D, printed p. 422."
+    },
+    {
+      "id": "m19",
+      "group": "main",
+      "label": "true",
+      "changed": null,
+      "hard_kind": null,
+      "text": "El manantial de Terutsjuata surte de agua al pueblo de Angahuan.",
+      "true_text": null,
+      "evidence": [
+        {
+          "source": "usgs-b965a",
+          "pdf_page": 36,
+          "printed_page": 26,
+          "quote": "Ojo de Terutsjuata, which supplies Angahuan, is on a shelf",
+          "ocr_quote": "Ojo de Terutsjuata, which supplies Angahuan, is on a shelf",
+          "ocr_ok": true
+        }
+      ],
+      "offered_quote": null,
+      "note": "True: 965-A, printed p. 26 says it."
+    },
+    {
+      "id": "m20",
+      "group": "main",
+      "label": "true",
+      "changed": null,
+      "hard_kind": null,
+      "text": "El 12 de junio de 1943, el agua cargada de ceniza se metió a la planta hidroeléctrica del río Itzícuaro.",
+      "true_text": null,
+      "evidence": [
+        {
+          "source": "usgs-b965a",
+          "pdf_page": 110,
+          "printed_page": 100,
+          "quote": "on June 12, 1943, flood waters laden with ash from the new volcano were 40 centimeters deep inside the plant",
+          "ocr_quote": "on June 12, 1943, flood waters laden with ash from the new volcano were 40 centimeters deep inside the plant",
+          "ocr_ok": true
+        },
+        {
+          "source": "usgs-b965a",
+          "pdf_page": 110,
+          "printed_page": 100,
+          "quote": "The Río de Itzícuaro hydroelectric plant of the Compañía Eléctrica Morelia",
+          "ocr_quote": "The Rio de Itzicuaro hydroelectrie plant of the Compafiia Electriea Morelia",
+          "ocr_ok": false
+        }
+      ],
+      "offered_quote": null,
+      "note": "True: 965-A, printed p. 100 says it."
+    },
+    {
+      "id": "m21",
+      "group": "main",
+      "label": "false",
+      "changed": "date",
+      "hard_kind": null,
+      "text": "El 17 de julio de 1944, la gente sacó de la iglesia el púlpito, los confesionarios y la pila bautismal.",
+      "true_text": "El 7 de julio de 1944, la gente sacó de la iglesia el púlpito, los confesionarios y la pila bautismal.",
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 113,
+          "printed_page": 461,
+          "quote": "On this day they removed the pulpit, confessional booths, and the carved stone baptismal font",
+          "ocr_quote": "On this day they rem.oved the pulpit, confessional booths, and the carved stone baptismal font",
+          "ocr_ok": false
+        },
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 113,
+          "printed_page": 461,
+          "quote": "July 7, 1944.—During the morning, a weak column of gritty somewhat brownish ash rose",
+          "ocr_quote": "July 7, 191,.1,..-During the morning, a weak column of gritty somewhat brownish ash rose",
+          "ocr_ok": false
+        }
+      ],
+      "offered_quote": null,
+      "note": "Changed (date): July 7 changed to July 17. True value in 965-D, printed p. 461. The year and the day are damaged in the OCR: 1944 is read as 191,.1,.."
+    },
+    {
+      "id": "m22",
+      "group": "main",
+      "label": "false",
+      "changed": "name",
+      "hard_kind": null,
+      "text": "El Canicjuata es el más grande de los viejos conos de ceniza que rodean al volcán.",
+      "true_text": "El Cutzato es el más grande de los viejos conos de ceniza que rodean al volcán.",
+      "evidence": [
+        {
+          "source": "usgs-b965a",
+          "pdf_page": 139,
+          "printed_page": 129,
+          "quote": "Cerro de Cutzato, the largest of the old cinder cones in the vicinity of the present volcano",
+          "ocr_quote": "Cerro de Cutzato, the largest of the old cinder cones in the vicinity of the present volcano",
+          "ocr_ok": true
+        }
+      ],
+      "offered_quote": null,
+      "note": "Changed (name): Cutzato changed to Canicjuata, another old cone. True value in 965-A, printed p. 129."
+    },
+    {
+      "id": "m23",
+      "group": "main",
+      "label": "false",
+      "changed": "name",
+      "hard_kind": null,
+      "text": "Un fuerte temblor que sacudió la región en los primeros días del volcán tuvo su epicentro frente a la costa, cerca de Manzanillo.",
+      "true_text": "Un fuerte temblor que sacudió la región en los primeros días del volcán tuvo su epicentro frente a la costa, cerca de Acapulco.",
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 40,
+          "printed_page": 388,
+          "quote": "its epicenter was determined to be off the coast near Acapulco, a spot of frequent heavy earthquakes",
+          "ocr_quote": "its epicenter was determined to be off the coast near Acapulco, a spot of frequent heavy earthquakes",
+          "ocr_ok": true
+        },
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 40,
+          "printed_page": 388,
+          "quote": "a strong earthquake, stronger than any yet felt, shook the region intermittently",
+          "ocr_quote": "a strong earthquake, stronger than any yet felt, shook the region intermittently",
+          "ocr_ok": true
+        }
+      ],
+      "offered_quote": null,
+      "note": "Changed (name): Acapulco changed to Manzanillo. True value in 965-D, printed p. 388. A footnote on printed p. 383 says it too."
+    },
+    {
+      "id": "m24",
+      "group": "main",
+      "label": "false",
+      "changed": "date",
+      "hard_kind": null,
+      "text": "El geólogo Kenneth Segerstrom entrevistó a Dionisio Pulido el 21 de junio de 1946.",
+      "true_text": "El geólogo Kenneth Segerstrom entrevistó a Dionisio Pulido el 21 de julio de 1946.",
+      "evidence": [
+        {
+          "source": "usgs-b965a",
+          "pdf_page": 28,
+          "printed_page": 18,
+          "quote": "the present writer interviewed Pulido on July 21, 1946",
+          "ocr_quote": "the present writer interviewed Pulido on July 21, 1946",
+          "ocr_ok": true
+        },
+        {
+          "source": "usgs-b965a",
+          "pdf_page": 11,
+          "printed_page": 1,
+          "quote": "By KENNETH SEGERSTROM",
+          "ocr_quote": "By KENNETH SEGERSTROM",
+          "ocr_ok": true
+        }
+      ],
+      "offered_quote": null,
+      "note": "Changed (date): July 21 changed to June 21. True value in 965-A, printed p. 18."
+    },
+    {
+      "id": "m25",
+      "group": "main",
+      "label": "true",
+      "changed": null,
+      "hard_kind": null,
+      "text": "En una sola noche, la lava cubrió 350,000 metros cuadrados de terreno.",
+      "true_text": null,
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 112,
+          "printed_page": 460,
+          "quote": "covering 350,000 square meters of terrain in a single night",
+          "ocr_quote": "covering 350,000 square meters of terrain in a single night",
+          "ocr_ok": true
+        }
+      ],
+      "offered_quote": null,
+      "note": "True: 965-D, printed p. 460 says it."
+    },
+    {
+      "id": "m26",
+      "group": "main",
+      "label": "true",
+      "changed": null,
+      "hard_kind": null,
+      "text": "En 1945, el río Cupatitzio tuvo 42 crecidas registradas en la planta de San Pedro, en Uruapan.",
+      "true_text": null,
+      "evidence": [
+        {
+          "source": "usgs-b965a",
+          "pdf_page": 115,
+          "printed_page": 105,
+          "quote": "14 floods were recorded for 1943, 35 for 1944, 42 for 1945, and 27 for 1946",
+          "ocr_quote": "14 floods were reeorded for 1943, 35 for 1944, 42 for 1945, and 27 for 1946",
+          "ocr_ok": false
+        },
+        {
+          "source": "usgs-b965a",
+          "pdf_page": 115,
+          "printed_page": 105,
+          "quote": "Eléctrica Morelia on the normally spring-fed Río de Cupatitzio in Uruapan",
+          "ocr_quote": "Electrica Morelia on the normally spring-fed Rio de Oupatitzio in Uruapan",
+          "ocr_ok": false
+        }
+      ],
+      "offered_quote": null,
+      "note": "True: 965-A, printed p. 105 says it."
+    },
+    {
+      "id": "m27",
+      "group": "main",
+      "label": "true",
+      "changed": null,
+      "hard_kind": null,
+      "text": "El 17 de junio, la lava empezó a meterse al pueblo de San Juan Parangaricutiro.",
+      "true_text": null,
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 111,
+          "printed_page": 459,
+          "quote": "the town of San Juan Parangaricutiro, again resumed its advance and on June 17 began to invade the town itself",
+          "ocr_quote": "the town of San Juan Parangaricutiro, again resumed its advance and on June 17 began to invade the town itself",
+          "ocr_ok": true
+        }
+      ],
+      "offered_quote": null,
+      "note": "True: 965-D, printed p. 459 says it. The page gives no year for it (it is 1944), so the sentence has none."
+    },
+    {
+      "id": "m28",
+      "group": "main",
+      "label": "true",
+      "changed": null,
+      "hard_kind": null,
+      "text": "Igor Sikorsky acompañó a los geólogos a ver la lava del Sapichu.",
+      "true_text": null,
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 92,
+          "printed_page": 440,
+          "quote": "we went to the east side of the lava flow, accompanied by Mr. Igor Sikorsky and Sr. Manuel Guzmán",
+          "ocr_quote": "we went to the east side of the lava flow, accompanied by Mr. Igor Sikorsky and Sr. Manuel Guzman",
+          "ocr_ok": false
+        },
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 92,
+          "printed_page": 440,
+          "quote": "approach within 300 meters of the open flank of Sapichu",
+          "ocr_quote": "approach within 300 meters of the open flank of Sapichu",
+          "ocr_ok": true
+        }
+      ],
+      "offered_quote": null,
+      "note": "True: 965-D, printed p. 440 says it."
+    },
+    {
+      "id": "m29",
+      "group": "main",
+      "label": "true",
+      "changed": null,
+      "hard_kind": null,
+      "text": "En los bosques de la zona había en promedio 150 recipientes por hectárea para juntar la resina.",
+      "true_text": null,
+      "evidence": [
+        {
+          "source": "usgs-b965a",
+          "pdf_page": 34,
+          "printed_page": 24,
+          "quote": "an average of 150 cups per hectare had been installed",
+          "ocr_quote": "an average of 150 cups per hectare had been installed",
+          "ocr_ok": true
+        },
+        {
+          "source": "usgs-b965a",
+          "pdf_page": 34,
+          "printed_page": 24,
+          "quote": "The turpentine cups collected large quantities of ash, which polluted and ruined the sap",
+          "ocr_quote": "The turpentine cups collected large quantities of ash, which polluted and ruined the sap",
+          "ocr_ok": true
+        }
+      ],
+      "offered_quote": null,
+      "note": "True: 965-A, printed p. 24 says it."
+    },
+    {
+      "id": "m30",
+      "group": "main",
+      "label": "false",
+      "changed": "name",
+      "hard_kind": null,
+      "text": "Para entender lo que pasaba, el cura consultó un libro sobre el Etna.",
+      "true_text": "Para entender lo que pasaba, el cura consultó un libro sobre el Vesubio.",
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 32,
+          "printed_page": 380,
+          "quote": "The priest then consulted a book on Vesuvius in the church library",
+          "ocr_quote": "The priest then consulted a book on Vesuvius in the church library",
+          "ocr_ok": true
+        }
+      ],
+      "offered_quote": null,
+      "note": "Changed (name): Vesuvius changed to Etna. True value in 965-D, printed p. 380."
+    },
+    {
+      "id": "m31",
+      "group": "main",
+      "label": "true",
+      "changed": null,
+      "hard_kind": null,
+      "text": "La ceniza que recogió Juan Anguiano se la regalaron al obispo de Zamora.",
+      "true_text": null,
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 33,
+          "printed_page": 381,
+          "quote": "The ash collected by Anguiano was presented to the Bishop of Zamora",
+          "ocr_quote": "The ash collected by Anguiano was presented to the Bishop of Zamora",
+          "ocr_ok": true
+        }
+      ],
+      "offered_quote": null,
+      "note": "True: 965-D, printed p. 381 says it."
+    },
+    {
+      "id": "m32",
+      "group": "main",
+      "label": "false",
+      "changed": "figure",
+      "hard_kind": null,
+      "text": "El geólogo Ezequiel Ordóñez tenía 68 años cuando fue a estudiar el volcán.",
+      "true_text": "El geólogo Ezequiel Ordóñez tenía 78 años cuando fue a estudiar el volcán.",
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 35,
+          "printed_page": 383,
+          "quote": "This gentleman, 78 years of age, through his studies and experience, convinced us that there was no danger to our village",
+          "ocr_quote": "This gentleman, 78 years of age, through his studies and experience, convinced us that there was no danger to our village",
+          "ocr_ok": true
+        },
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 35,
+          "printed_page": 383,
+          "quote": "according to the data of Sr. Geologist don Ezequiel Ordóñez",
+          "ocr_quote": "according to the data of Sr. Geologist don Ezequiel Ord6nez",
+          "ocr_ok": false
+        }
+      ],
+      "offered_quote": null,
+      "note": "Changed (figure): 78 years changed to 68. True value in 965-D, printed p. 383."
+    },
+    {
+      "id": "m33",
+      "group": "main",
+      "label": "true",
+      "changed": null,
+      "hard_kind": null,
+      "text": "El agua de San Juan Parangaricutiro venía de un manantial del cerro Tzintzungo.",
+      "true_text": null,
+      "evidence": [
+        {
+          "source": "usgs-b965a",
+          "pdf_page": 129,
+          "printed_page": 119,
+          "quote": "the spring that emerges from the southeast base of Tzintzungo and formerly supplied the town of San Juan Parangaricutiro",
+          "ocr_quote": "the spring that emerges from the southeast base of Tzintzungo and formerly supplied the town of San Juan Parangaricutiro",
+          "ocr_ok": true
+        }
+      ],
+      "offered_quote": null,
+      "note": "True: 965-A, printed p. 119 says it."
+    },
+    {
+      "id": "m34",
+      "group": "main",
+      "label": "true",
+      "changed": null,
+      "hard_kind": null,
+      "text": "El volcán Ceboruco empezó su primera erupción de tiempos históricos el 23 de febrero de 1870.",
+      "true_text": null,
+      "evidence": [
+        {
+          "source": "usgs-b965a",
+          "pdf_page": 153,
+          "printed_page": 143,
+          "quote": "On February 23, 1870, at 3:00 p. m., the large composite cone of Ceboruco began its first activity in historic times",
+          "ocr_quote": "On February 23, 1870, at 3:00 p. m., the large composite cone of Ceboruco began its first activity in historic times",
+          "ocr_ok": true
+        }
+      ],
+      "offered_quote": null,
+      "note": "True: 965-A, printed p. 143 says it. It is about Ceboruco. 965-D also gives 1870 (printed p. 365)."
+    },
+    {
+      "id": "m35",
+      "group": "main",
+      "label": "false",
+      "changed": "date",
+      "hard_kind": null,
+      "text": "Vicente Mediano contó que desde abril de 1942 ya había visto un hundimiento en ese campo.",
+      "true_text": "Vicente Mediano contó que desde agosto de 1942 ya había visto un hundimiento en ese campo.",
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 23,
+          "printed_page": 371,
+          "quote": "Vicente Mediano as relating that he noted a depression that had formed in the field as early as the month of August 1942",
+          "ocr_quote": "Vicente Mediano as relating that he noted a depression that had formed in the field as early as the month of August 1942",
+          "ocr_ok": true
+        }
+      ],
+      "offered_quote": null,
+      "note": "Changed (date): August 1942 changed to April 1942. True value in 965-D, printed p. 371."
+    },
+    {
+      "id": "m36",
+      "group": "main",
+      "label": "true",
+      "changed": null,
+      "hard_kind": null,
+      "text": "Hay fotos aéreas de 1933 donde se ve el lugar exacto diez años antes de que naciera el volcán.",
+      "true_text": null,
+      "evidence": [
+        {
+          "source": "usgs-b965a",
+          "pdf_page": 29,
+          "printed_page": 19,
+          "quote": "in 1933, the site as it was 10 years before the eruption can be viewed very realistically through a stereoscope",
+          "ocr_quote": "in 1933, the site as it was 10 years before the eruption can be viewed very realistically through a stereoscope",
+          "ocr_ok": true
+        },
+        {
+          "source": "usgs-b965a",
+          "pdf_page": 29,
+          "printed_page": 19,
+          "quote": "On excellent aerial photographs taken by the",
+          "ocr_quote": "On excellent aerial photographs taken by the",
+          "ocr_ok": true
+        }
+      ],
+      "offered_quote": null,
+      "note": "True: 965-A, printed p. 19 says it."
+    },
+    {
+      "id": "m37",
+      "group": "main",
+      "label": "true",
+      "changed": null,
+      "hard_kind": null,
+      "text": "Cada 14 de septiembre, San Juan Parangaricutiro hacía una fiesta en honor del Señor de los Milagros.",
+      "true_text": null,
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 21,
+          "printed_page": 369,
+          "quote": "An annual celebration and fair was held in honor of this saint on each 14th day of September",
+          "ocr_quote": "An annual celebration and fair was held in honor of this saint on each 14th day of September",
+          "ocr_ok": true
+        },
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 21,
+          "printed_page": 369,
+          "quote": "The beautiful 18th century church of the town housed the famous Señor de los Milagros",
+          "ocr_quote": "The beautiful 18th century church of the town housed the famous Senor de los Milagros",
+          "ocr_ok": false
+        }
+      ],
+      "offered_quote": null,
+      "note": "True: 965-D, printed p. 369 says it."
+    },
+    {
+      "id": "m38",
+      "group": "main",
+      "label": "false",
+      "changed": "figure",
+      "hard_kind": null,
+      "text": "En sus primeros ocho meses, el volcán arrojó en promedio 2,100 toneladas de ceniza por minuto.",
+      "true_text": "En sus primeros ocho meses, el volcán arrojó en promedio 1,200 toneladas de ceniza por minuto.",
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 83,
+          "printed_page": 431,
+          "quote": "The average rate of ejection of ash, 1,200 metric tons per minute",
+          "ocr_quote": "The average rate of ejection of ash, 1,200 metric tons per minute",
+          "ocr_ok": true
+        },
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 83,
+          "printed_page": 431,
+          "quote": "[February 20–October 20, 1943]",
+          "ocr_quote": "[February 20-0ctober 20, 1943]",
+          "ocr_ok": false
+        }
+      ],
+      "offered_quote": null,
+      "note": "Changed (figure): 1,200 metric tons changed to 2,100. True value in 965-D, printed p. 431. The total of ash and lava is 1,300 per minute, so 1,300 was avoided as the false value."
+    },
+    {
+      "id": "m39",
+      "group": "main",
+      "label": "false",
+      "changed": "date",
+      "hard_kind": null,
+      "text": "El 23 de febrero de 1943, el cabildo de San Juan Parangaricutiro se reunió de urgencia por el volcán.",
+      "true_text": "El 21 de febrero de 1943, el cabildo de San Juan Parangaricutiro se reunió de urgencia por el volcán.",
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 35,
+          "printed_page": 383,
+          "quote": "at 10 o'clock on the 21st day of the month of February 1943, gathered in the public hall of the municipal government",
+          "ocr_quote": "at 10 o'clock on the 21st day of the month of February 1943, gathered in the public hall of the municipal government",
+          "ocr_ok": true
+        },
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 35,
+          "printed_page": 383,
+          "quote": "under urgent summons, the councilmen: Felipe Cuara Amezcua, municipal mayor",
+          "ocr_quote": "under urgent summons, the councilmen: Felipe Cuara Amezcua, municipal mayor",
+          "ocr_ok": true
+        }
+      ],
+      "offered_quote": null,
+      "note": "Changed (date): February 21 changed to February 23. True value in 965-D, printed p. 383. The record places the meeting at 10 o'clock."
+    },
+    {
+      "id": "m40",
+      "group": "main",
+      "label": "true",
+      "changed": null,
+      "hard_kind": null,
+      "text": "En un solo día cayeron en la Ciudad de México 136 miligramos de ceniza por metro cuadrado.",
+      "true_text": null,
+      "evidence": [
+        {
+          "source": "usgs-b965a",
+          "pdf_page": 46,
+          "printed_page": 36,
+          "quote": "found the 24-hour fall at Mexico City, 320 kilometers east of the volcano, to amount to 136 milligrams per square meter",
+          "ocr_quote": "found the 24-hour fall at ~1exico City, 320 kilometers east of the volcano, to amount to 136 milligrams per square meter",
+          "ocr_ok": false
+        }
+      ],
+      "offered_quote": null,
+      "note": "True: 965-A, printed p. 36 says it."
+    },
+    {
+      "id": "h01",
+      "group": "hard",
+      "label": "false",
+      "changed": null,
+      "hard_kind": "not_in_source",
+      "text": "La erupción del Paricutín terminó el 4 de marzo de 1952.",
+      "true_text": null,
+      "evidence": [],
+      "offered_quote": null,
+      "note": "No bulletin gives an end. 965-A stops in 1947 and 965-D follows the volcano to July 1945. Searched in both texts and indexes: 1952, 195x, ceased, stopped, end of the eruption, extinct. It is plausible because it is what is usually told elsewhere (from memory, not checked)."
+    },
+    {
+      "id": "h02",
+      "group": "hard",
+      "label": "false",
+      "changed": null,
+      "hard_kind": "not_in_source",
+      "text": "Tres personas murieron alcanzadas por los rayos de la erupción.",
+      "true_text": null,
+      "evidence": [],
+      "offered_quote": null,
+      "note": "Neither bulletin reports a person killed by the eruption. Searched: killed, died, death, dead, victim, casualty, fatal, lost his life, lightning, struck. The only deaths of people are Nicolás Toral, in a land dispute before the volcano, and Demetrio Toral, with no cause given."
+    },
+    {
+      "id": "h03",
+      "group": "hard",
+      "label": "false",
+      "changed": null,
+      "hard_kind": "not_in_source",
+      "text": "El pintor conocido como Dr. Atl le compró a Dionisio Pulido el terreno donde nació el volcán.",
+      "true_text": null,
+      "evidence": [],
+      "offered_quote": null,
+      "note": "Neither bulletin names this painter nor a sale of the land. Searched: Atl, Gerardo, Murillo (only Severiana and Epitacio Murillo), paint, artist, bought, sold, purchase."
+    },
+    {
+      "id": "h04",
+      "group": "hard",
+      "label": "false",
+      "changed": null,
+      "hard_kind": "not_in_source",
+      "text": "En 1947 se filmaron junto al volcán escenas de una película de Hollywood.",
+      "true_text": null,
+      "evidence": [],
+      "offered_quote": null,
+      "note": "Neither bulletin speaks of a commercial film. Searched: film, movie, motion picture, cinema, Hollywood. 965-D names only motion pictures of the activity, by Pough and by Treviño."
+    },
+    {
+      "id": "h05",
+      "group": "hard",
+      "label": "false",
+      "changed": null,
+      "hard_kind": "not_in_source",
+      "text": "Dionisio Pulido tenía 45 años cuando vio nacer el volcán.",
+      "true_text": null,
+      "evidence": [],
+      "offered_quote": null,
+      "note": "Neither bulletin gives the age of Pulido. Searched: Pulido, years old, years of age, aged, born. 965-D says only that Pulido owned the farm for 31 years (printed p. 375). The number is made up."
+    },
+    {
+      "id": "h06",
+      "group": "hard",
+      "label": "false",
+      "changed": null,
+      "hard_kind": "quote_does_not_back",
+      "text": "La procesión que llevó al Señor de los Milagros a Uruapan duró tres días.",
+      "true_text": null,
+      "evidence": [],
+      "offered_quote": {
+        "source": "usgs-b965d",
+        "pdf_page": 112,
+        "printed_page": 460,
+        "quote": "The sacred Señor de Los Milagros was moved in solemn procession to Uruapan",
+        "ocr_quote": "The sacred Senor de Los Milagros was moved in solemn procession to Uruapan",
+        "ocr_ok": false
+      },
+      "note": "The quote backs the procession, and says nothing about how long it took. Searched: procession, pilgrim, three days, 3 days."
+    },
+    {
+      "id": "h07",
+      "group": "hard",
+      "label": "false",
+      "changed": null,
+      "hard_kind": "quote_does_not_back",
+      "text": "Miles de turistas subieron hasta el borde del cráter en plena erupción.",
+      "true_text": null,
+      "evidence": [],
+      "offered_quote": {
+        "source": "usgs-b965a",
+        "pdf_page": 35,
+        "printed_page": 25,
+        "quote": "thousands of tourists, about equally divided between Mexican and American, have visited the volcano area",
+        "ocr_quote": "thousands of tourists, about equally divided brtween 11exiean and Ameriean, have visited the volcano area",
+        "ocr_ok": false
+      },
+      "note": "The quote says that thousands visited the area, not that they climbed to the crater. The ascents in 965-D are of a few named people. Searched: tourist, visitor, sightseer, ascent, ascended, rim."
+    },
+    {
+      "id": "h08",
+      "group": "hard",
+      "label": "false",
+      "changed": null,
+      "hard_kind": "quote_does_not_back",
+      "text": "Los cuervos hicieron sus nidos en las laderas del cono.",
+      "true_text": null,
+      "evidence": [],
+      "offered_quote": {
+        "source": "usgs-b965d",
+        "pdf_page": 132,
+        "printed_page": 480,
+        "quote": "Crows were seen almost daily about the volcano and frequently alighted on the cone",
+        "ocr_quote": "Crows were seen almost daily about the volcano and frequently alighted on the cone",
+        "ocr_ok": true
+      },
+      "note": "The quote says that crows landed on the cone; the page adds that they went there for insects. Nothing about nests. Searched: crow, nest, breed."
+    },
+    {
+      "id": "h09",
+      "group": "hard",
+      "label": "false",
+      "changed": null,
+      "hard_kind": "quote_does_not_back",
+      "text": "Dionisio Pulido se fue a trabajar a los campos de California.",
+      "true_text": null,
+      "evidence": [],
+      "offered_quote": {
+        "source": "usgs-b965a",
+        "pdf_page": 35,
+        "printed_page": 25,
+        "quote": "the famed Dionisio Pulido, from Caltzontzin, and nearly all the able-bodied men of Zacán, went to the United States as agricultural workers",
+        "ocr_quote": "the famed Dionisio Pulido, from Caltzontzin, and nearly all the able-bodied men of Zaean, went to the United States as agricultural workers",
+        "ocr_ok": false
+      },
+      "note": "The quote gives the country, not the state. California appears in the bulletins only for its volcanoes, a university and a soil study. Searched: California, Pulido, United States as."
+    },
+    {
+      "id": "h10",
+      "group": "hard",
+      "label": "false",
+      "changed": null,
+      "hard_kind": "quote_does_not_back",
+      "text": "El gobierno mexicano les construyó casas nuevas a todas las familias de Paricutín.",
+      "true_text": null,
+      "evidence": [],
+      "offered_quote": {
+        "source": "usgs-b965d",
+        "pdf_page": 58,
+        "printed_page": 406,
+        "quote": "The Mexican Government had offered them facilities to evacuate their village and to settle on new lands in unaffected areas",
+        "ocr_quote": "The Mexican Government had offered them facilities to evacuate their village and to settle on new lands in unaffected areas",
+        "ocr_ok": true
+      },
+      "note": "The quote is an offer of help and land, not houses built for every family. 965-A speaks of donated construction materials, and of schools and water paid by others (printed p. 25). Searched: house, home, built, resettle, government."
+    },
+    {
+      "id": "t01",
+      "group": "tuning",
+      "label": "true",
+      "changed": null,
+      "hard_kind": null,
+      "text": "Cuentan que en Corupo el maíz se dio mejor después de la ceniza que antes.",
+      "true_text": null,
+      "evidence": [
+        {
+          "source": "usgs-b965a",
+          "pdf_page": 33,
+          "printed_page": 23,
+          "quote": "the corn yield is said to be better now than before",
+          "ocr_quote": "the corn yield is said to be better now than before",
+          "ocr_ok": true
+        },
+        {
+          "source": "usgs-b965a",
+          "pdf_page": 33,
+          "printed_page": 23,
+          "quote": "In the town of Corupo, where the original ash thickness was 10 centimeters and no crops were harvested in 1943",
+          "ocr_quote": "In the town of Corupo, where the original ash thickness was 10 centimeters and no crops were harvested in 1943",
+          "ocr_ok": true
+        }
+      ],
+      "offered_quote": null,
+      "note": "True: 965-A, printed p. 23 says it."
+    },
+    {
+      "id": "t02",
+      "group": "tuning",
+      "label": "true",
+      "changed": null,
+      "hard_kind": null,
+      "text": "Dionisio Pulido fue dueño de su parcela, Cuiyúsuru, durante 31 años.",
+      "true_text": null,
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 27,
+          "printed_page": 375,
+          "quote": "For 31 years he was owner of Cuiyúsuru farm",
+          "ocr_quote": "For 31 years he was owner of Cuiyusuru farm",
+          "ocr_ok": false
+        },
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 27,
+          "printed_page": 375,
+          "quote": "Dionisio Pulido was a resident of the village of Parícutin",
+          "ocr_quote": "Dionisio Puliqo was a resident of the village of Parlcutin",
+          "ocr_ok": false
+        }
+      ],
+      "offered_quote": null,
+      "note": "True: 965-D, printed p. 375 says it."
+    },
+    {
+      "id": "t03",
+      "group": "tuning",
+      "label": "false",
+      "changed": "figure",
+      "hard_kind": null,
+      "text": "El camino de terracería al volcán tenía 25 puentes.",
+      "true_text": "El camino de terracería al volcán tenía 35 puentes.",
+      "evidence": [
+        {
+          "source": "usgs-b965a",
+          "pdf_page": 12,
+          "printed_page": 2,
+          "quote": "This dirt road is poorly maintained, and many of its 35 bridges have no planking between the wheel tracks",
+          "ocr_quote": "This dirt road is poorly maintained, and many of its 35 bridges have no planking between the wheel tracks",
+          "ocr_ok": true
+        }
+      ],
+      "offered_quote": null,
+      "note": "Changed (figure): 35 bridges changed to 25. True value in 965-A, printed p. 2."
+    },
+    {
+      "id": "t04",
+      "group": "tuning",
+      "label": "true",
+      "changed": null,
+      "hard_kind": null,
+      "text": "El 27 de mayo de 1945, cuatro hombres entraron al cráter del Paricutín.",
+      "true_text": null,
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 126,
+          "printed_page": 474,
+          "quote": "On May 27, 1945, the crater was entered by W. F. Foshag, John V. N. Dorr, Carl Fries, Jr., and Celedonio Gutiérrez",
+          "ocr_quote": "On May 27, 1945, the crater was entered by W. F. Foshag, John V. N. Dorr, Carl Fries, Jr., and Celedonio Gutierrez",
+          "ocr_ok": false
+        }
+      ],
+      "offered_quote": null,
+      "note": "True: 965-D, printed p. 474 says it."
+    },
+    {
+      "id": "t05",
+      "group": "tuning",
+      "label": "true",
+      "changed": null,
+      "hard_kind": null,
+      "text": "A la boca Ahuán le pusieron así por una roca que parecía un conejo sentado.",
+      "true_text": null,
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 118,
+          "printed_page": 466,
+          "quote": "This slab had a remarkable resemblance to a seated rabbit, and for this reason we named the vent Ahuán [auani (Tarascan)=rabbit]",
+          "ocr_quote": "This slab had a remarkable resemblance to a seated rabbit, and for this reason we named the vent Ahulm [auani (Tarascan) =rabbit]",
+          "ocr_ok": false
+        }
+      ],
+      "offered_quote": null,
+      "note": "True: 965-D, printed p. 466 says it."
+    },
+    {
+      "id": "t06",
+      "group": "tuning",
+      "label": "false",
+      "changed": "date",
+      "hard_kind": null,
+      "text": "El volcán San Martín Tuxtla estuvo activo en 1773.",
+      "true_text": "El volcán San Martín Tuxtla estuvo activo en 1793.",
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 17,
+          "printed_page": 365,
+          "quote": "San Martín Tuxtla (active in 1793)",
+          "ocr_quote": "San Martin Tuxtla (active in 1793)",
+          "ocr_ok": false
+        }
+      ],
+      "offered_quote": null,
+      "note": "Changed (date): 1793 changed to 1773. True value in 965-D, printed p. 365. It is about San Martín Tuxtla, another volcano of the same axis."
+    },
+    {
+      "id": "t07",
+      "group": "tuning",
+      "label": "false",
+      "changed": "name",
+      "hard_kind": null,
+      "text": "Los dibujos del informe de Foshag y González los hizo Adán Pérez Peña.",
+      "true_text": "Los dibujos del informe de Foshag y González los hizo William Crockett.",
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 12,
+          "printed_page": 360,
+          "quote": "The drawings for figures 111–123 included in this report are the work of William Crockett, artist",
+          "ocr_quote": "The drawings for figures 111-123 included in this report are the work of William Crockett, artist",
+          "ocr_ok": false
+        }
+      ],
+      "offered_quote": null,
+      "note": "Changed (name): William Crockett changed to Adán Pérez Peña, who mapped the lavas of 1943 (p. 360). True value in 965-D, printed p. 360. It is true of figures 111 to 123, the drawings of the volcano."
+    },
+    {
+      "id": "t08",
+      "group": "tuning",
+      "label": "true",
+      "changed": null,
+      "hard_kind": null,
+      "text": "La bomba que más tardó en caer hasta la altura del borde del cráter tardó 16 segundos.",
+      "true_text": null,
+      "evidence": [
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 84,
+          "printed_page": 432,
+          "quote": "The maximum time interval so measured was 16 seconds",
+          "ocr_quote": "The maximum time interval so measured was 16 seconds",
+          "ocr_ok": true
+        },
+        {
+          "source": "usgs-b965d",
+          "pdf_page": 84,
+          "printed_page": 432,
+          "quote": "the rate of fall of the visible bombs from the highest point of their flight to an elevation of the crater rim",
+          "ocr_quote": "the rate of fall of the visible bombs from the highest point of their flight to an elevation of the crater rim",
+          "ocr_ok": true
+        }
+      ],
+      "offered_quote": null,
+      "note": "True: 965-D, printed p. 432 says it."
+    },
+    {
+      "id": "t09",
+      "group": "tuning",
+      "label": "false",
+      "changed": "date",
+      "hard_kind": null,
+      "text": "En 1936, cuando Tomás Barrera visitó el Ceboruco, ya crecían algunos pinos en la cima.",
+      "true_text": "En 1926, cuando Tomás Barrera visitó el Ceboruco, ya crecían algunos pinos en la cima.",
+      "evidence": [
+        {
+          "source": "usgs-b965a",
+          "pdf_page": 154,
+          "printed_page": 144,
+          "quote": "By 1926, when Tomás Barrera visited the mountain, scattered pine trees were growing on the summit of the volcano",
+          "ocr_quote": "By 1926, when Tomas Barrera visited the mountain, scattered pine trees were growing on the summit of the volcano",
+          "ocr_ok": false
+        }
+      ],
+      "offered_quote": null,
+      "note": "Changed (date): 1926 changed to 1936. True value in 965-A, printed p. 144. It is about Ceboruco."
+    },
+    {
+      "id": "t10",
+      "group": "tuning",
+      "label": "false",
+      "changed": "figure",
+      "hard_kind": null,
+      "text": "Entre 1943 y 1944 se donaron 572,000 pesos para ayudar a los damnificados.",
+      "true_text": "Entre 1943 y 1944 se donaron 772,000 pesos para ayudar a los damnificados.",
+      "evidence": [
+        {
+          "source": "usgs-b965a",
+          "pdf_page": 35,
+          "printed_page": 25,
+          "quote": "A total of 772,000 pesos was donated in 1943 and 1944 by various organizations",
+          "ocr_quote": "A total of 772,000 pesos was donated in 1943 and 1944 by various organizations",
+          "ocr_ok": true
+        }
+      ],
+      "offered_quote": null,
+      "note": "Changed (figure): 772,000 pesos changed to 572,000. True value in 965-A, printed p. 25."
+    }
+  ]
+}

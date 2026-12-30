@@ -156,3 +156,10 @@ def split(corrected: str, size: int = 900) -> list[tuple[int, int]]:
             break
         first = last if last > first else last + 1
     return pieces
+
+
+def as_seen(words: str, seen: Mapping[str, str]) -> str:
+    """The same words, with the doubtful figures that a person already looked at."""
+    for read_as, really in seen.items():
+        words = words.replace(read_as, really)
+    return words

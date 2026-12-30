@@ -18,6 +18,7 @@ from opentelemetry import trace
 from opentelemetry.trace import Span, Status, StatusCode
 
 DEFAULT_ENDPOINT = "http://127.0.0.1:6006/v1/traces"
+HIDDEN = "[hidden]"
 KEY = re.compile(r"sk-[A-Za-z0-9_\-]{8,}|Bearer\s+\S+", re.IGNORECASE)
 
 
@@ -62,8 +63,8 @@ def stop() -> None:
 def clean(value: str) -> str:
     for name, secret in os.environ.items():
         if len(secret) >= 8 and re.search(r"KEY|TOKEN|SECRET|PASSWORD", name):
-            value = value.replace(secret, "[hidden]")
-    return KEY.sub("[hidden]", value)
+            value = value.replace(secret, HIDDEN)
+    return KEY.sub(HIDDEN, value)
 
 
 def put(span: Span, attributes: Mapping[str, Any]) -> None:

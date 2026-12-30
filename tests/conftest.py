@@ -9,7 +9,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from receipts import db, meaning, sources, text
+from receipts import db, llm, meaning, sources, text
+from receipts.ledger import Tokens
+from receipts.llm import Answer
 
 os.environ.pop("ANTHROPIC_API_KEY", None)
 
@@ -72,3 +74,25 @@ def add(conn: db.Conn, tmp_path: Path):  # type: ignore[no-untyped-def]
         return sources.approve(conn, source_id, "test") if approved else source
 
     return _add
+
+
+@pytest.fixture
+def model(monkeypatch):
+    """Answers in order, by the shape that is asked for, or raises the error that is in its place."""
+
+    def start(*answers):
+        said = []
+        left = list(answers)
+
+        def ask(purpose, shape, system, message, **_):
+            said.append((purpose, system, message))
+            answer = next(a for a in left if isinstance(a, shape | BaseException))
+            left.remove(answer)
+            if isinstance(answer, BaseException):
+                raise answer
+            return Answer(answer, 0, Tokens())
+
+        monkeypatch.setattr(llm, "ask", ask)
+        return said
+
+    return start

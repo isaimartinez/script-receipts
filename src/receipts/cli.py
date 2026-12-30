@@ -3,9 +3,12 @@
 import argparse
 import json
 import sys
+from decimal import Decimal
 from pathlib import Path
 
-from receipts import config, db, search, sources, trace
+from receipts import config, db, ledger, search, sources, store, trace, write
+from receipts.llm import ModelError
+from receipts.script import End, Script, report
 
 
 def _say(source: sources.Source) -> str:
@@ -68,6 +71,88 @@ def _search(args: argparse.Namespace) -> None:
             print(f"{hit.score:.4f}  {hit.id}  ({how})\n  {hit.text}\n")
 
 
+EXIT = {End.COMPLETE: 0, End.NO_BUDGET: 3, End.STUCK: 4, End.ENVIRONMENT: 5}
+
+
+def _done(script: Script) -> None:
+    """The four ends have different codes, so another program can tell them apart too."""
+    print(f"{report(script)}\n\nSaved as {script.id}")
+    if script.run and script.run.end is not End.COMPLETE:
+        raise SystemExit(EXIT[script.run.end])
+
+
+def _write(args: argparse.Namespace) -> None:
+    with db.connect() as conn:
+        try:
+            script = write.write(conn, args.topic, language=args.language, seconds=args.seconds)
+        except write.NotStarted as error:
+            print(f"{error.ended.end.value}: {error.ended.why}. Nothing was written.", file=sys.stderr)
+            raise SystemExit(EXIT[error.ended.end]) from None
+    _done(script)
+
+
+def _check(args: argparse.Namespace) -> None:
+    sentences = write.cut_sentences(Path(args.file).read_text(encoding="utf-8"))
+    with db.connect() as conn:
+        script = write.check_script(conn, args.title, sentences, language=args.language)
+    _done(script)
+
+
+def _continue(args: argparse.Namespace) -> None:
+    with db.connect() as conn:
+        script = write.go_on(conn, store.load(conn, args.id))
+    _done(script)
+
+
+def _show(args: argparse.Namespace) -> None:
+    if not args.id:
+        print("\n".join(store.every()))
+        return
+    with db.connect() as conn:
+        print(report(store.load(conn, args.id)))
+
+
+def _accept(args: argparse.Namespace) -> None:
+    if not sys.stdin.isatty():
+        raise SystemExit("a person accepts a fact, in a terminal")
+    sentence, _, fact = args.what.partition(".")
+    if args.what != "together" and not (sentence.isdigit() and fact.isdigit()):
+        raise SystemExit("write the fact as in the report, such as 2.1, or: together")
+    with db.connect() as conn:
+        print(report(store.load(conn, args.id)))
+        note = input(f"\nWhy is {args.what} right as it is? (empty to leave) ").strip()
+        if not note:
+            raise SystemExit("not accepted")
+        if args.what == "together":
+            store.accept_together(conn, args.id, note, "owner")
+        else:
+            store.accept(conn, args.id, int(sentence), int(fact), note, "owner")
+
+
+def _export(args: argparse.Namespace) -> None:
+    with db.connect() as conn:
+        out = json.dumps(store.storyboard(conn, store.load(conn, args.id)), ensure_ascii=False, indent=2)
+    if args.out:
+        Path(args.out).write_text(out + "\n", encoding="utf-8")
+    else:
+        print(out)
+
+
+def _spend(_: argparse.Namespace) -> None:
+    with db.connect() as conn:
+        for purpose, model, calls, used in ledger.by_purpose(conn):
+            print(f"{purpose:<10} {model:<18} {calls:>5} calls  {used:>9.4f} USD")
+        print(f"Total {ledger.total(conn):.4f} of {config.spend_limit():.2f} USD")
+        for entry, purpose, worst in ledger.with_no_answer(conn):
+            print(f"  Call {entry} ({purpose}) had no answer. It counts as {worst:.4f} USD.")
+
+
+def _settle(args: argparse.Namespace) -> None:
+    if not sys.stdin.isatty():
+        raise SystemExit("a person says what a call cost, in a terminal, after seeing it in the Console")
+    ledger.correct(args.call, Decimal(args.usd))
+
+
 def _serve(args: argparse.Namespace) -> None:
     import uvicorn
 
@@ -113,6 +198,44 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--limit", type=int, default=8)
     p.set_defaults(run=_search)
 
+    p = commands.add_parser("write", help="write a script from the approved sources, and check it")
+    p.add_argument("topic")
+    p.add_argument("--language", default="es", choices=sorted(write.LANGUAGES))
+    p.add_argument("--seconds", type=int, default=30)
+    p.set_defaults(run=_write)
+
+    p = commands.add_parser("check", help="check a script that already exists, with no change to it")
+    p.add_argument("file", help="a text, with one sentence in each line or not")
+    p.add_argument("--title", required=True)
+    p.add_argument("--language", default="es", choices=sorted(write.LANGUAGES))
+    p.set_defaults(run=_check)
+
+    p = commands.add_parser("continue", help="check what is missing, and correct only what fails")
+    p.add_argument("id")
+    p.set_defaults(run=_continue)
+
+    p = commands.add_parser("show", help="show a script with its receipts, or list them all")
+    p.add_argument("id", nargs="?")
+    p.set_defaults(run=_show)
+
+    p = commands.add_parser("accept", help="leave as it is a fact that waits. Only a person, in a terminal")
+    p.add_argument("id")
+    p.add_argument("what", help="as in the report, such as 2.1. Or: together")
+    p.set_defaults(run=_accept)
+
+    p = commands.add_parser("export", help="the sources and scenes for a video tool. Only if all is backed")
+    p.add_argument("id")
+    p.add_argument("--out")
+    p.set_defaults(run=_export)
+
+    p = commands.add_parser("spend", help="what the calls to the models cost")
+    p.set_defaults(run=_spend)
+
+    p = commands.add_parser("settle", help="say what a call with no answer cost. Only a person")
+    p.add_argument("call", type=int)
+    p.add_argument("usd")
+    p.set_defaults(run=_settle)
+
     p = commands.add_parser("serve", help="start the API on this machine")
     p.add_argument("--port", type=int, default=8000)
     p.set_defaults(run=_serve)
@@ -127,7 +250,14 @@ def main() -> None:
         db.migrate()
     try:
         args.run(args)
-    except (sources.SourceError, FileNotFoundError) as error:
+    except (
+        sources.SourceError,
+        store.ScriptError,
+        ModelError,
+        ledger.SpendLimit,
+        FileNotFoundError,
+        ValueError,
+    ) as error:
         raise SystemExit(str(error)) from None
     finally:
         trace.stop()
