@@ -1,6 +1,5 @@
 import pytest
 from opentelemetry import trace as otel
-from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 
@@ -9,10 +8,9 @@ from receipts import search, trace
 
 @pytest.fixture(scope="session")
 def _provider():
+    trace._keep_here()  # OpenTelemetry takes only one provider for each program
     exporter = InMemorySpanExporter()
-    provider = TracerProvider()
-    provider.add_span_processor(SimpleSpanProcessor(exporter))
-    otel.set_tracer_provider(provider)
+    otel.get_tracer_provider().add_span_processor(SimpleSpanProcessor(exporter))
     return exporter
 
 

@@ -28,6 +28,13 @@ BREAKS = [
      "          WHERE s.approved_at IS NOT NULL\n            AND", "          WHERE true\n            AND", "waits_is_not_found"),
     ("a split can lose a figure", "check.py", "[sentence] if changed else facts", "facts", "split_cannot_lose"),
     ("a key goes to the traces", "trace.py", "value = value.replace(secret, HIDDEN)", "pass", "key_is_never_saved"),
+    ("figures do not help the search", "search.py", '"marks": figures.marks(query)', '"marks": []',
+     "common_words_do_not_hide"),
+    ("the other language does not help the search", "search.py", "[query, *(a for a in also or [] if a.strip())]", "[query]",
+     "other_language_helps"),
+    ("the fifty run before the review", "evaluate.py", '    if group != "tuning":\n        must_be_frozen', '    if False:\n        must_be_frozen',
+     "before_a_person_reviews"),
+    ("a frozen set can change", "evaluate.py", '["set"] != set_version(chosen)', '["set"] is None', "frozen_set_that_changes"),
     # 1. A verdict is only for what was checked.
     ("version of the sentence", "check.py", '("the sentence", old.text != new.text)', '("the sentence", False)',
      "changing_a_sentence"),
@@ -73,7 +80,7 @@ BREAKS = [
 def run(name: str, file: str, old: str, new: str, tests: str) -> tuple[str, bool, str]:
     with tempfile.TemporaryDirectory() as folder:
         copy = Path(folder)
-        for part in ("src", "tests", "pyproject.toml"):
+        for part in ("src", "tests", "eval", "pyproject.toml"):
             source = ROOT / part
             (shutil.copytree if source.is_dir() else shutil.copy)(source, copy / part)
         path = copy / "src/receipts" / file

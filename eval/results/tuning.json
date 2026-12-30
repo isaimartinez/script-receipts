@@ -1,0 +1,106 @@
+[
+  {
+    "group": "tuning",
+    "system": "receipts",
+    "false": {
+      "of": 5,
+      "passed": 0,
+      "could_be_up_to": 0.451,
+      "wait_for_a_person": 0,
+      "which": {}
+    },
+    "true": {
+      "of": 5,
+      "rejected": 1,
+      "could_be_up_to": 0.657,
+      "wait_for_a_person": 0,
+      "lost_by_the_scan": 0,
+      "which": [
+        "t04"
+      ]
+    },
+    "causes": {
+      "misread": 1
+    },
+    "usd": 0.2809,
+    "seconds_each": 13.6,
+    "rule": "c72b8fa8436ce524",
+    "set": "03de7891154dd7ff"
+  },
+  {
+    "group": "tuning",
+    "system": "receipts-haiku",
+    "false": {
+      "of": 5,
+      "passed": 0,
+      "could_be_up_to": 0.451,
+      "wait_for_a_person": 0,
+      "which": {}
+    },
+    "true": {
+      "of": 5,
+      "rejected": 1,
+      "could_be_up_to": 0.657,
+      "wait_for_a_person": 0,
+      "lost_by_the_scan": 0,
+      "which": [
+        "t04"
+      ]
+    },
+    "causes": {
+      "misread": 1
+    },
+    "usd": 0.0549,
+    "seconds_each": 14.9,
+    "rule": "c72b8fa8436ce524",
+    "set": "03de7891154dd7ff"
+  },
+  {
+    "group": "tuning",
+    "system": "whole",
+    "false": {
+      "of": 5,
+      "passed": 0,
+      "could_be_up_to": 0.451,
+      "wait_for_a_person": 0,
+      "which": {}
+    },
+    "true": {
+      "of": 5,
+      "rejected": 0,
+      "could_be_up_to": 0.451,
+      "wait_for_a_person": 0,
+      "lost_by_the_scan": 0,
+      "which": []
+    },
+    "causes": {},
+    "usd": 2.0198,
+    "seconds_each": 3.6,
+    "rule": "c72b8fa8436ce524",
+    "set": "03de7891154dd7ff"
+  },
+  {
+    "group": "tuning",
+    "system": "whole-haiku",
+    "false": {
+      "of": 5,
+      "passed": 0,
+      "could_be_up_to": 0.451,
+      "wait_for_a_person": 0,
+      "which": {}
+    },
+    "true": {
+      "of": 5,
+      "rejected": 0,
+      "could_be_up_to": 0.451,
+      "wait_for_a_person": 0,
+      "lost_by_the_scan": 0,
+      "which": []
+    },
+    "causes": {},
+    "usd": 0.318,
+    "seconds_each": 2.2,
+    "rule": "c72b8fa8436ce524",
+    "set": "03de7891154dd7ff"
+  }
+]

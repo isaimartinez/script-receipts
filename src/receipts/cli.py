@@ -153,6 +153,36 @@ def _settle(args: argparse.Namespace) -> None:
     ledger.correct(args.call, Decimal(args.usd))
 
 
+def _eval_review(_: argparse.Namespace) -> None:
+    from receipts import evaluate
+
+    if not sys.stdin.isatty():
+        raise SystemExit("a person reviews the ten sentences, in a terminal")
+    chosen = evaluate.items()
+    answers = {}
+    for item in evaluate.to_review(chosen):
+        print(f"\n{item.id} ({item.label}, {item.changed or item.hard_kind or 'no change'})\n  {item.text}")
+        if item.true_text:
+            print(f"  The true one: {item.true_text}")
+        for e in [*item.evidence, *([item.offered_quote] if item.offered_quote else [])]:
+            print(f'  {e.source}, printed p. {e.printed_page} (PDF {e.pdf_page}): "{e.quote}"')
+        print(f"  {item.note}")
+        answers[item.id] = input("Empty if it is right, or what is wrong: ").strip() or "ok"
+    evaluate.freeze(chosen, answers, "owner")
+    print("The set is frozen. If one of the fifty changes now, it has to be reviewed again.")
+
+
+def _eval_run(args: argparse.Namespace) -> None:
+    from receipts import evaluate
+
+    end, why, results = evaluate.run(args.group, args.system)
+    chosen = [i for i in evaluate.items() if i.group == args.group]
+    print(json.dumps(evaluate.summary(args.group, args.system, results, chosen), indent=2))
+    print(f"{end.value}: {why}", file=sys.stderr)
+    if end is not End.COMPLETE:
+        raise SystemExit(EXIT[end])
+
+
 def _serve(args: argparse.Namespace) -> None:
     import uvicorn
 
@@ -235,6 +265,15 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("call", type=int)
     p.add_argument("usd")
     p.set_defaults(run=_settle)
+
+    p = commands.add_parser("eval", help="the test with false and true sentences")
+    parts = p.add_subparsers(required=True, metavar="part")
+    q = parts.add_parser("review", help="review ten of the fifty, and freeze the set. Only a person")
+    q.set_defaults(run=_eval_review)
+    q = parts.add_parser("run", help="run a group with a system. Only tuning runs before the set is frozen")
+    q.add_argument("group", choices=["tuning", "main", "hard"])
+    q.add_argument("system", choices=["receipts", "receipts-haiku", "whole", "whole-haiku"])
+    q.set_defaults(run=_eval_run)
 
     p = commands.add_parser("serve", help="start the API on this machine")
     p.add_argument("--port", type=int, default=8000)

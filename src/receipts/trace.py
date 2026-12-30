@@ -8,8 +8,10 @@ import ipaddress
 import json
 import os
 import re
-from collections.abc import Iterator, Mapping
+from collections.abc import Callable, Iterator, Mapping
 from contextlib import contextmanager
+from contextvars import ContextVar
+from functools import cache
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -87,3 +89,39 @@ def step(name: str, kind: str, **values: Any) -> Iterator[Span]:
         except Exception as error:
             span.set_status(Status(StatusCode.ERROR, clean(f"{type(error).__name__}: {error}")))
             raise
+
+
+_kept: ContextVar[list[dict[str, Any]] | None] = ContextVar("kept", default=None)
+
+
+@contextmanager
+def recorded() -> Iterator[Callable[[], list[dict[str, Any]]]]:
+    """Keeps the steps of what runs inside, in memory. The test uses them to say why something failed."""
+    _keep_here()
+    spans: list[dict[str, Any]] = []
+    token = _kept.set(spans)
+    try:
+        yield lambda: spans
+    finally:
+        _kept.reset(token)
+
+
+@cache
+def _keep_here() -> None:
+    try:
+        from opentelemetry.sdk.trace import ReadableSpan, SpanProcessor, TracerProvider
+    except ImportError:
+        raise RuntimeError('the test needs the extra "trace"') from None
+
+    class Keep(SpanProcessor):
+        def on_end(self, span: ReadableSpan) -> None:
+            spans = _kept.get()
+            if spans is not None:
+                took = ((span.end_time or 0) - (span.start_time or 0)) / 1e9
+                spans.append({"name": span.name, "seconds": took, "attributes": dict(span.attributes or {})})
+
+    provider = trace.get_tracer_provider()
+    if not isinstance(provider, TracerProvider):
+        provider = TracerProvider()
+        trace.set_tracer_provider(provider)
+    provider.add_span_processor(Keep())
