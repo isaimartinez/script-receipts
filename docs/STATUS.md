@@ -1,6 +1,6 @@
 # Status
 
-**Now, on 2026-12-30:** phases 1, 2 and 4 are built. Phase 3 is ready and locked: it waits for the owner's review of 10 sentences. Of phase 5 there is the CI file, which never ran on GitHub, and the comparison. Nothing is deployed, and there is no remote.
+**Now, on 2026-12-30:** phases 1, 2 and 4 are built. Phase 3 is ready and locked: it waits for the owner's review of 10 sentences. Of phase 5 there is the CI, with one of its two jobs failing, and the comparison. The repository is public, and nothing is deployed.
 
 | Phase | State |
 | --- | --- |
@@ -9,7 +9,7 @@
 | 2. A script with backing for each fact | Done |
 | 3. The test | The runner and [the 60 sentences](../eval/README.md) are ready. Only the 10 for tuning have run |
 | 4. MCP and [the format](script-format.md) | Done. Tried with a real client, and not yet from a chat with Claude |
-| 5. AWS, CI and records | CI written and not run on GitHub. [The options of AWS](aws-options.md) wait for a choice. Records, time, cost and limit: done |
+| 5. AWS, CI and records | CI: `check` passes and `see-it-fail` does not, see below. [The options of AWS](aws-options.md) wait for a choice. Records, time, cost and limit: done |
 
 ## What was measured
 
@@ -28,6 +28,8 @@
 
 **Other checks:** 180 tests. 37 things were broken on purpose, one at a time, and each one was seen by its test. Phoenix 23.5.0 was tried for real: it listened only on this machine, had no connection to others while it was looked at, and the key was not in its files.
 
+**The first CI run, on 2026-12-30:** `check` passed, with 179 tests on the PostgreSQL of the job. `see-it-fail` did not: on Ubuntu, each test that uses the embedded PostgreSQL ended in an error, and the script does not count an error as a break that was seen. The cause is not known yet, because the script hid it. Now it prints it. **Until it is fixed, on Linux use `DATABASE_URL` with a PostgreSQL that has pgvector.** The embedded one was only seen working on a Mac.
+
 ## Spent on the API
 
 7.22 USD of 100, all in the test folder.
@@ -37,4 +39,4 @@
 1. Approve the sources: `uv run receipts sources`, and `uv run receipts approve <id>` for each one.
 2. Review 10 sentences: `uv run receipts eval review`. By chance none of the 10 is a hard one. The set is then frozen.
 3. Raise the limit for phase 3: `RECEIPTS_SPEND_LIMIT_USD=90`, and the one of the key.
-4. Create the remote and push, choose an option for AWS, and choose a license for this code. Without a license, others can read it and cannot reuse it.
+4. Choose an option for AWS, and choose a license for this code. Without a license, others can read it and cannot reuse it.

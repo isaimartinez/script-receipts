@@ -99,7 +99,10 @@ def run(name: str, file: str, old: str, new: str, tests: str) -> tuple[str, bool
         lines = done.stdout.strip().splitlines() or [done.stderr[-200:]]
         failed = [line for line in lines if line.startswith("FAILED")]
         # 1 is "some test failed". Any other code is a broken run, and that proves nothing.
-        return name, done.returncode == 1 and bool(failed), (failed or lines)[-1][:150]
+        # A broken run says its own error, or nobody knows why it broke.
+        why = [line for line in lines if line.startswith(("E  ", "ERROR "))]
+        said = failed[-1:] or [*why[:12], lines[-1]]
+        return name, done.returncode == 1 and bool(failed), "\n              ".join(w[:200] for w in said)
 
 
 def main() -> None:
