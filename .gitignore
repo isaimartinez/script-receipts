@@ -1,0 +1,14 @@
+# Text of the sources: most of it cannot be redistributed
+/data/
+# Keys
+.env
+.env.*
+!.env.example
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+# System
+.DS_Store
