@@ -86,10 +86,11 @@ BREAKS = [
     ("a cut call is free", "ledger.py", "sum(coalesce(spent, reserved)), 0)", "sum(spent), 0)",
      "worst_case or closed_in_the_middle_counts"),
     ("the limit does not stop", "ledger.py", "if used + worst > limit:", "if False:", "limit or not_fit"),
-    ("another processor is an error with no way out", "db.py", "            if _killed_by_the_processor():\n",
+    ("another processor is an error with no way out", "db.py", "            if _killed_by_the_processor(since):\n",
      "            if False:\n", "says_what_to_do"),
-    ("any crash is blamed on the processor", "db.py", "            if _killed_by_the_processor():\n",
-     "            if True:\n", "not_blamed or somebody_else"),
+    ("the log is read too soon", "db.py", "range(50):\n        said", "range(1):\n        said", "a_moment_later"),
+    ("any crash is blamed on the processor", "db.py", "            if _killed_by_the_processor(since):\n",
+     "            if True:\n", "not_blamed"),
 ]  # fmt: skip
 
 

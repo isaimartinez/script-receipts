@@ -26,9 +26,9 @@
 - The rejected one is `t04`. It says "four" of something that the source lists by name, with no number. The lock of the figures refused it, as it was designed to.
 - The rows of the whole prompt are from before the last changes, which do not touch them.
 
-**Other checks:** 183 tests. 39 things were broken on purpose, one at a time, and each one was seen by its test. Phoenix 23.5.0 was tried for real: it listened only on this machine, had no connection to others while it was looked at, and the key was not in its files.
+**Other checks:** 183 tests. 40 things were broken on purpose, one at a time, and each one was seen by its test. Phoenix 23.5.0 was tried for real: it listened only on this machine, had no connection to others while it was looked at, and the key was not in its files.
 
-**The CI on GitHub, on 2026-12-30:** the first run failed in `see-it-fail`, and the next ones passed with nothing fixed. The same job was repeated on other machines until the log said why: the embedded PostgreSQL dies with "illegal instruction" when it loads pgvector on an AMD EPYC 7763. Its package builds pgvector for the processor of the machine that builds it. Now the CI uses a PostgreSQL that does not depend on that, and the tool says what to do when it happens.
+**The CI on GitHub, on 2026-12-30:** the first run failed in `see-it-fail`, and the next ones passed with nothing fixed. The same job was repeated on other machines until the log said why: the embedded PostgreSQL dies with "illegal instruction" when it loads pgvector on an AMD EPYC 7763. Its package builds pgvector for the processor of the machine that builds it. Now the CI uses a PostgreSQL that does not depend on that, and the tool says what to do when it happens. The first try at that message did not work on the real processor, because the log says the reason a moment after the connection closes. Its test now ends a real server with the same signal.
 
 ## Spent on the API
 

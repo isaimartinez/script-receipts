@@ -1,8 +1,10 @@
 """The connection. With no DATABASE_URL, a PostgreSQL of its own starts in data/db."""
 
 import os
+import re
+import time
 from collections.abc import Iterator
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from functools import cache
 from importlib.resources import files
 from threading import Lock
@@ -51,23 +53,44 @@ def connect() -> Iterator[Conn]:
         yield conn
 
 
-def _killed_by_the_processor() -> bool:
-    """Signal 4 is "illegal instruction". Only the log of the embedded server says it."""
+def _schema() -> bytes:
+    return files("receipts").joinpath("schema.sql").read_bytes()
+
+
+def _log_size() -> int:
     log = data_dir() / "db/log"
-    return (
-        not os.environ.get("DATABASE_URL")
-        and log.exists()
-        and "terminated by signal 4" in log.read_text(encoding="utf-8", errors="replace")
-    )
+    return log.stat().st_size if log.exists() else 0
+
+
+def _killed_by_the_processor(since: int) -> bool:
+    """Signal 4 is "illegal instruction". Only the log says it, and a moment after the connection closes."""
+    if os.environ.get("DATABASE_URL"):
+        return False
+    for _ in range(50):
+        said = (data_dir() / "db/log").read_bytes()[since:] if _log_size() else b""
+        if found := re.search(rb"was terminated by signal (\d+)", said):
+            return found[1] == b"4"
+        time.sleep(0.1)
+    return False
+
+
+def _wait_until_it_is_back() -> None:
+    """After a crash it starts again by itself. If it is told to stop before that, it takes a minute."""
+    for _ in range(50):
+        with suppress(psycopg.OperationalError), connect():
+            return
+        time.sleep(0.1)
 
 
 def migrate() -> None:
+    since = _log_size()
     with connect() as conn:
         conn.execute("SELECT pg_advisory_xact_lock(7261)")
         try:
-            conn.execute(files("receipts").joinpath("schema.sql").read_bytes())
+            conn.execute(_schema())
         except psycopg.OperationalError as error:
-            if _killed_by_the_processor():
+            if _killed_by_the_processor(since):
+                _wait_until_it_is_back()
                 raise NoDatabase(OTHER_PROCESSOR) from error
             raise
         rows = conn.execute("SELECT id, text FROM fragments WHERE marks IS NULL").fetchall()
